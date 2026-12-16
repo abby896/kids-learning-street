@@ -149,5 +149,14 @@ function sticker(raw){
  const open=m[0].replace(/viewBox="0 0 120 100"/,'viewBox="-5 -5 130 110"').replace(/viewBox="0 0 180 150"/,'viewBox="-5 -5 190 160"');
  return open+'<defs>'+defs.join('')+'<filter id="'+id+'outline" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.7" result="wide"/><feFlood flood-color="#fffdf5" result="white"/><feComposite in="white" in2="wide" operator="in" result="border"/><feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#'+id+'outline)">'+s.slice(m[0].length,-6)+'</g></svg>';
 }
-window.StreetArt={item:(word)=>A[word]?sticker(svg(A[word])):null,has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>sticker(animal(name)),resident:name=>sticker(resident(name)),shop:(...args)=>sticker(shop(...args)),decor:id=>D[id]?sticker(svg(D[id])):'',bag:word=>sticker(bag(word))};
+/* Optional transparent watercolor sticker assets. SVG fallback remains available offline. */
+const shopKeys={'蛋餅':'breakfast','蘋果':'fruit','牛奶':'drink','蛋糕':'dessert','積木':'toy','鉛筆':'stationery'};
+const raster=(key,w,h,bodyClass='',locked=false)=>{
+ const b64=window.StickerAssets&&window.StickerAssets[key];
+ if(typeof b64!=='string'||!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)||b64.length<100)return null;
+ const im='<image href="data:image/webp;base64,'+b64+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet" '+(locked?'opacity=".62"':'')+'/>';
+ const lock=locked?'<g transform="translate('+(w/2-18)+' '+(h/2-19)+')"><rect x="3" y="17" width="30" height="24" rx="6" fill="#8c7a66" stroke="#fff8e6" stroke-width="2"/><path d="M10 17V11Q10 0 18 0Q26 0 26 11V17" fill="none" stroke="#8c7a66" stroke-width="5"/><circle cx="18" cy="28" r="3" fill="#fff8e6"/></g>':'';
+ return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g'+(bodyClass?' class="'+bodyClass+'"':'')+'>'+im+'</g>'+lock+'</svg>';
+};
+window.StreetArt={item:(word)=>A[word]?sticker(svg(A[word])):null,has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>raster(animalKinds[name],120,130)||sticker(animal(name)),resident:name=>raster(animalKinds[name],130,145,'walker')||sticker(resident(name)),shop:(color,word,locked)=>raster(shopKeys[word],180,150,'',locked)||sticker(shop(color,word,locked)),decor:id=>raster(id,120,100)|| (D[id]?sticker(svg(D[id])):''),bag:word=>sticker(bag(word))};
 })();
