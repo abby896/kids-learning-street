@@ -76,7 +76,7 @@ $('auditArt').onclick=()=>{const box=$('artAudit');box.replaceChildren();let loa
 // Book page OCR and editable import. Raw images are temporary and are never written to storage.
 function parseVocabularyText(raw){
  const rows=[], seen=new Set(), stop=new Set(['unit','week','lesson','words','word','vocabulary','phonics','review','english','page','name','date','class','listen','repeat','match','read','write','look','say']);
- const add=(word,zh='')=>{word=word.toLowerCase().trim();zh=zh.trim().replace(/\s+/g,'').replace(/^[：:，,;；、.．()（）-]+|[：:，,;；、.．()（）-]+$/g,'');if(!/^[a-z]+(?:[-'][a-z]+)*$/.test(word)||word.length>40||stop.has(word))return;if(seen.has(word)){const r=rows.find(r=>r.word===word);if(r&&!r.zh&&zh)r.zh=zh;return}seen.add(word);rows.push({word,zh,selected:true})};
+ const add=(word,zh='')=>{word=word.toLowerCase().trim();zh=zh.trim().replace(/\s+/g,'').replace(/^[：:，,;；、.．()（）-]+|[：:，,;；、.．()（）-]+$/g,'');if(!/^[a-z]+(?:[-'][a-z]+)*$/.test(word)||word.length>40||(!zh&&stop.has(word)))return;if(seen.has(word)){const r=rows.find(r=>r.word===word);if(r&&!r.zh&&zh)r.zh=zh;return}seen.add(word);rows.push({word,zh,selected:true})};
  const clean=String(raw||'').normalize('NFKC').replace(/[‘’]/g,"'").replace(/\r/g,'');
  let pending=null;
  for(let line of clean.split('\n')){
