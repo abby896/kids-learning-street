@@ -13,10 +13,10 @@
 <section class="order"><div id="customer" class="label">小客人來買東西囉！</div><button id="item" class="itembtn" aria-label="點圖片聽題目"><div id="itemIcon" class="icon">🍙</div><div class="plate"></div></button><div id="word" class="word"></div><div class="audio"><button id="sayAll" class="btn speak">🔊 聽整個詞</button><button id="sayPart" class="btn speak">🔊 聽這個字</button></div><div id="instruction" class="question"></div><div id="slots" class="slots"></div><div id="feedback" class="feedback" role="status"></div></section>
 <section class="keyboard"><div id="play"><div class="keyhead"><span>用手指點選注音</span><span id="keynote">不用加聲調</span></div><div id="keys" class="keys"></div><div class="tools"><button id="hint" class="btn">提示</button><button id="back" class="btn">⌫ 刪除</button><button id="clear" class="btn">清空</button></div><button id="submit" class="primary">確認答案</button><p class="note">不限時，答錯不扣分。</p></div><div id="reward" class="reward" hidden><div class="complete">答對了！</div><p>獲得 10 枚金幣</p><p id="roundEnd"></p><button id="next" class="primary">下一題</button></div></section>
 </div>
-<p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p><div style="text-align:center;margin:0 12px 12px"><button class="btn speak" id="testVoice" type="button">🔊 測試語音</button></div></section>
+<p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p><div style="text-align:center;margin:0 12px 12px"><button class="btn speak" id="testVoice" type="button">🔊 測試 MP3（香蕉）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div></section>
 <details class="panel extras"><summary>商店街地圖與圖鑑</summary><div class="grid2"><div><h3>商店街地圖</h3><div id="miniStreet" class="miniStreet"></div></div><div><h3>已收集商品圖鑑</h3><div id="collection" class="collection"></div></div></div></details>
-<details class="panel extras parent"><summary>家長說明與操作方式</summary><p>玩法改為「商店街」版本：先選擇店家，再看圖片、聽聲音，依序拼出注音。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示答案並亮起下一個按鍵；進階模式改為自行拼音；挑戰模式要輸入聲調。認識模式則是點出相同的注音符號。</p><p>語音使用瀏覽器內建中文朗讀，實際發音取決於裝置。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><button id="reset" class="btn">重設金幣與圖鑑</button></details>
-<div class="footer">注音小小商店街｜網頁版｜不需登入帳號遊玩</div>
+<details class="panel extras parent"><summary>家長說明與操作方式</summary><p>玩法改為「商店街」版本：先選擇店家，再看圖片、聽聲音，依序拼出注音。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示答案並亮起下一個按鍵；進階模式改為自行拼音；挑戰模式要輸入聲調。認識模式則是點出相同的注音符號。</p><p>語音優先播放原始 MP3 真人錄音；缺少完整詞錄音的題目以原始單字錄音逐一播放。輕聲以完整詞語呈現；符號模式及備用語音使用裝置朗讀。錄音由第三方萌典公開音訊伺服器提供，需網路連線。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><button id="reset" class="btn">重設金幣與圖鑑</button></details>
+<details class="panel extras"><summary>語音來源與授權</summary><p>國語錄音：中華民國教育部《國語辭典簡編本》，原始錄音未修改。萌典（g0v/moedict-data）提供音檔索引及公開音檔服務。資料採創用 CC 姓名標示－禁止改作 3.0 臺灣授權條款。資料版本：所引用萌典索引的版本編號尚未確認。</p><p><a href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html" target="_blank" rel="noopener noreferrer">教育部公眾授權網及完整使用說明</a>・<a href="https://www.moedict.tw/about.html" target="_blank" rel="noopener noreferrer">萌典資料來源</a>・<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener noreferrer">授權條款</a></p></details><div class="footer">注音小小商店街｜網頁版｜不需登入帳號遊玩</div>
 <noscript><p>此遊戲需要 JavaScript。請使用 Safari 或 Chrome 開啟網站。</p></noscript></main>
 <script>
 'use strict';
@@ -88,8 +88,38 @@ function speak(t){
   synth.speak(u);
  }catch(e){clearTimeout(speechTimer);status.textContent='此瀏覽器未能啟動語音，請使用 Safari 開啟。';}
 }
-function sayAll(){ if(mode==='symbols') speak(symbolTarget); else speak(current.w); }
-function sayPart(){ if(mode==='symbols') return; const unit=current.w[part] || current.w; if(current.z[part]&&current.z[part].startsWith('˙')) speak(current.w); else speak(unit); }
+
+// MP3 recordings: Ministry of Education Concised Mandarin Chinese Dictionary,
+// original unmodified recordings served by MoeDict's public audio CDN.
+const recordedAudio={"蛋餅":{"whole":null,"parts":["1095","0272"]},"豆漿":{"whole":null,"parts":["1066","3355"]},"飯糰":{"whole":null,"parts":["0872","1547"]},"吐司":{"whole":null,"parts":["1514","5553"]},"蘋果":{"whole":null,"parts":["0499A","2400"]},"香蕉":{"whole":"406100016","parts":["4061","3197"]},"西瓜":{"whole":"381900008","parts":["3819","2377"]},"橘子":{"whole":"342900001","parts":["3429",null]},"牛奶":{"whole":"167300016","parts":["1673","1597"]},"紅茶":{"whole":null,"parts":["2993","4659"]},"果汁":{"whole":"240000014","parts":["2400","4224"]},"可可":{"whole":"250800017","parts":["2508","2508"]},"蛋糕":{"whole":null,"parts":["1095","2239"]},"布丁":{"whole":"028600007","parts":["0286","1215"]},"餅乾":{"whole":null,"parts":["0272","2282"]},"草莓":{"whole":null,"parts":["5465","0595"]}};
+const audioBase='https://r2-assets.moedict.tw/audio/a/';
+let recording=null,recordingToken=0,lastSpeechText='';
+function stopRecording(){recordingToken++;if(recording){recording.pause();recording=null}}
+function playRecording(ids,fallbackText,segmented=false){
+ stopRecording(); lastSpeechText=fallbackText;
+ if(!ids.length||ids.some(x=>!x)){speak(fallbackText);return}
+ const token=recordingToken, status=$('audioStatus');
+ try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
+ const a=new Audio(); recording=a; a.preload='auto';a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');
+ let index=0,failed=false;
+ function fail(){if(token!==recordingToken||failed)return;failed=true;a.pause();recording=null;status.textContent='錄音無法播放。請確認網路，或點「備用系統語音」。';}
+ a.onplaying=()=>{if(token===recordingToken)status.textContent=segmented?'正在播放逐字錄音…':'正在播放國語錄音…'};
+ a.onerror=fail;
+ function playNext(){if(token!==recordingToken||failed)return; if(index>=ids.length){recording=null;status.textContent='錄音播放完畢，可以再聽一次。';return}
+ a.src=audioBase+encodeURIComponent(ids[index++])+'.mp3'; const promise=a.play();if(promise&&promise.catch)promise.catch(fail);}
+ a.onended=playNext;status.textContent='正在載入國語錄音…';playNext();
+}
+function sayAll(){if(mode==='symbols'){stopRecording();lastSpeechText=symbolTarget;speak(symbolTarget);return}
+ const r=recordedAudio[current.w];if(r&&r.whole)playRecording([r.whole],current.w);
+ else if(r&&r.parts.every(Boolean))playRecording(r.parts,current.w,true);
+ else {stopRecording();lastSpeechText=current.w;speak(current.w);}
+}
+function sayPart(){if(mode==='symbols')return;const r=recordedAudio[current.w],unit=current.w[part]||current.w;
+ if(r&&r.parts[part])playRecording([r.parts[part]],unit);
+ else if(r&&r.whole)playRecording([r.whole],current.w);
+ else{stopRecording();lastSpeechText=current.w;speak(current.w);}
+}
+
 function buildWord(){ $('word').replaceChildren(); if(mode==='symbols'){ const s=document.createElement('span'); s.className='current'; s.textContent=symbolTarget; $('word').append(s); return; } Array.from(current.w).forEach((ch,i)=>{ const span=document.createElement('span'); span.className = done || i<part ? 'past' : (i===part ? 'current' : ''); span.textContent=$('hideWords').checked&&!done?'●':ch; $('word').append(span); }); }
 function buildSlots(){ const a=answer(); $('slots').replaceChildren(); if(done) return; Array.from({length:Math.max(a.length,typed.length)},(_,i)=>{ const e=document.createElement('span'); e.className='slot'+(i===typed.length?' next':'')+(!typed[i]?' ghost':''); e.textContent=typed[i] || ((mode==='guided'||hint||mode==='symbols') ? (a[i]||'') : ''); $('slots').append(e); }); }
 function drawKeys(){ const a=answer(); const guide=mode==='guided'||hint; let arr; if(mode==='symbols'){ const base=[symbolTarget, ...shuffle(symbols.filter(x=>x!==symbolTarget)).slice(0,5)]; arr=shuffle(base); $('keys').style.gridTemplateColumns='repeat(3,minmax(0,1fr))'; } else { arr=[...symbols,...(mode==='full'?Array.from(tone):[])]; $('keys').style.gridTemplateColumns='repeat(7,minmax(0,1fr))'; } $('keys').replaceChildren(); arr.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='key'+(tone.includes(k)?' tone':'')+((guide&&a[typed.length]===k)?' glow':''); b.textContent=k; b.setAttribute('aria-label',k); b.onclick=()=>addKey(k); $('keys').append(b); }); }
@@ -99,10 +129,10 @@ function nextQuestion(){ round=(round+1)%5; nextItem(); }
 function renderMiniStreet(){ $('miniStreet').replaceChildren(); shops.forEach(s=>{ const count=s.items.filter(it=>data.collected.includes(s.name+'-'+it.w)).length; const card=document.createElement('div'); card.className='miniCard'; card.innerHTML=`<div class="e">${s.emoji}</div><div class="n">${s.name}</div><div class="c">已收集 ${count} / ${s.items.length}</div>`; $('miniStreet').append(card); }); }
 function renderCollection(){ $('collection').replaceChildren(); shops.forEach(s=>{ s.items.forEach(it=>{ const unlocked=data.collected.includes(s.name+'-'+it.w); const el=document.createElement('div'); el.className='collect'+(unlocked?'':' locked'); el.innerHTML=unlocked?`<div class="pic">${it.pic}</div><div>${it.w}</div>`:'？'; $('collection').append(el); }); }); }
 function updateMeta(){ $('coins').textContent='🪙 '+data.coins+' 枚'; $('count').textContent='完成 '+data.count+' 題'; $('shopStat').textContent='目前：'+currentShop().name; renderMiniStreet(); renderCollection(); }
-function renderGame(){ buildShops(); $('roundLabel').textContent='題目 '+(round+1)+' / 5'; $('progress').replaceChildren(...Array.from({length:5},(_,i)=>{ const e=document.createElement('span'); if(i<round+(done?1:0)) e.className='on'; return e; })); $('customer').textContent=done?'買到了，謝謝你！':'小客人來買東西囉！'; $('itemIcon').textContent=current.pic; $('item').setAttribute('aria-label','點圖片聽題目'); buildWord(); $('sayPart').hidden=mode==='symbols'; $('instruction').textContent=done?'這一題完成了！':(mode==='symbols'?'找出相同的注音符號':('第 '+(part+1)+' 個字'+(mode==='full'?'・包含聲調':'・不用加聲調'))); $('keynote').textContent=mode==='full'?'一聲不加符號':(mode==='symbols'?'找一樣的符號':'不用加聲調'); buildSlots(); $('feedback').textContent=feedback; $('play').hidden=done; $('reward').hidden=!done; $('roundEnd').textContent=round===4 ? '這一輪 5 題完成，可以換下一間店逛逛。' : ''; $('next').textContent=round===4 ? '再逛下一輪' : '下一題'; drawKeys(); }
+function renderGame(){ buildShops(); $('roundLabel').textContent='題目 '+(round+1)+' / 5'; $('progress').replaceChildren(...Array.from({length:5},(_,i)=>{ const e=document.createElement('span'); if(i<round+(done?1:0)) e.className='on'; return e; })); $('customer').textContent=done?'買到了，謝謝你！':'小客人來買東西囉！'; $('itemIcon').textContent=current.pic; $('item').setAttribute('aria-label','點圖片聽題目'); buildWord(); $('sayPart').hidden=mode==='symbols'; $('sayAll').textContent=mode==='symbols'?'🔊 聽符號':recordedAudio[current.w]?.whole?'🔊 聽整個詞':'🔊 逐字聽'; $('sayPart').textContent=mode!=='symbols'&&current.z[part]?.startsWith('˙')?'🔊 聽詞語（含輕聲）':'🔊 聽這個字'; $('instruction').textContent=done?'這一題完成了！':(mode==='symbols'?'找出相同的注音符號':('第 '+(part+1)+' 個字'+(mode==='full'?'・包含聲調':'・不用加聲調'))); $('keynote').textContent=mode==='full'?'一聲不加符號':(mode==='symbols'?'找一樣的符號':'不用加聲調'); buildSlots(); $('feedback').textContent=feedback; $('play').hidden=done; $('reward').hidden=!done; $('roundEnd').textContent=round===4 ? '這一輪 5 題完成，可以換下一間店逛逛。' : ''; $('next').textContent=round===4 ? '再逛下一輪' : '下一題'; drawKeys(); }
 function renderAll(){ updateMeta(); renderGame(); }
 $('mode').onchange=e=>{ mode=e.target.value; round=0; restartDeck(); };
-$('testVoice').onclick=()=>speak('你好，歡迎來到小小商店街。'); $('hideWords').onchange=renderGame; $('item').onclick=sayAll; $('sayAll').onclick=sayAll; $('sayPart').onclick=sayPart; $('hint').onclick=()=>{ hint=!hint; feedback=hint?'跟著亮起的按鍵試試看。':''; renderGame(); }; $('back').onclick=()=>{ typed=typed.slice(0,-1); feedback=''; renderGame(); }; $('clear').onclick=()=>{ typed=''; feedback=''; renderGame(); }; $('submit').onclick=submit; $('next').onclick=nextQuestion; $('reset').onclick=()=>{ if(confirm('要清除金幣與已收集圖鑑嗎？')){ data={coins:0,count:0,collected:[]}; save(); updateMeta(); } };
+$('testVoice').onclick=()=>playRecording(['406100016'],'香蕉'); $('fallbackVoice').onclick=()=>{stopRecording();speak(lastSpeechText||(mode==='symbols'?symbolTarget:current.w));}; $('hideWords').onchange=renderGame; $('item').onclick=sayAll; $('sayAll').onclick=sayAll; $('sayPart').onclick=sayPart; $('hint').onclick=()=>{ hint=!hint; feedback=hint?'跟著亮起的按鍵試試看。':''; renderGame(); }; $('back').onclick=()=>{ typed=typed.slice(0,-1); feedback=''; renderGame(); }; $('clear').onclick=()=>{ typed=''; feedback=''; renderGame(); }; $('submit').onclick=submit; $('next').onclick=nextQuestion; $('reset').onclick=()=>{ if(confirm('要清除金幣與已收集圖鑑嗎？')){ data={coins:0,count:0,collected:[]}; save(); updateMeta(); } };
 const keyboardRows=['1ㄅ 2ㄉ 3ˇ 4ˋ 5ㄓ 6ˊ 7˙ 8ㄚ 9ㄞ 0ㄢ -ㄦ','qㄆ wㄊ eㄍ rㄐ tㄔ yㄗ uㄧ iㄛ oㄟ pㄣ','aㄇ sㄋ dㄎ fㄑ gㄕ hㄘ jㄨ kㄜ lㄠ ;ㄤ','zㄈ xㄌ cㄏ vㄒ bㄖ nㄙ mㄩ ,ㄝ .ㄡ /ㄥ']; const keyMap={}; keyboardRows.join(' ').split(' ').forEach(x=>keyMap[x[0]]=x.slice(1)); document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||['INPUT','SELECT'].includes(document.activeElement.tagName)) return; if(e.key==='Enter'){ e.preventDefault(); done ? $('next').click() : submit(); } else if(e.key==='Backspace'){ e.preventDefault(); if(!done) $('back').click(); } else if(!done&&keyMap[e.key.toLowerCase()]){ e.preventDefault(); addKey(keyMap[e.key.toLowerCase()]); } else if(!done&&[...symbols,...tone].includes(e.key)){ e.preventDefault(); addKey(e.key); } });
 restartDeck(); renderAll();
 </script></body></html>
