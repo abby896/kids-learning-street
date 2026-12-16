@@ -13,7 +13,7 @@
 <section class="order"><div id="customer" class="label">小客人來買東西囉！</div><button id="item" class="itembtn" aria-label="點圖片聽題目"><div id="itemIcon" class="icon">🍙</div><div class="plate"></div></button><div id="word" class="word"></div><div class="audio"><button id="sayAll" class="btn speak">🔊 聽整個詞</button><button id="sayPart" class="btn speak">🔊 聽這個字</button></div><div id="instruction" class="question"></div><div id="slots" class="slots"></div><div id="feedback" class="feedback" role="status"></div></section>
 <section class="keyboard"><div id="play"><div class="keyhead"><span>用手指點選注音</span><span id="keynote">不用加聲調</span></div><div id="keys" class="keys"></div><div class="tools"><button id="hint" class="btn">提示</button><button id="back" class="btn">⌫ 刪除</button><button id="clear" class="btn">清空</button></div><button id="submit" class="primary">確認答案</button><p class="note">不限時，答錯不扣分。</p></div><div id="reward" class="reward" hidden><div class="complete">答對了！</div><p>獲得 10 枚金幣</p><p id="roundEnd"></p><button id="next" class="primary">下一題</button></div></section>
 </div>
-<p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p></section>
+<p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p><div style="text-align:center;margin:0 12px 12px"><button class="btn speak" id="testVoice" type="button">🔊 測試語音</button></div></section>
 <details class="panel extras"><summary>商店街地圖與圖鑑</summary><div class="grid2"><div><h3>商店街地圖</h3><div id="miniStreet" class="miniStreet"></div></div><div><h3>已收集商品圖鑑</h3><div id="collection" class="collection"></div></div></div></details>
 <details class="panel extras parent"><summary>家長說明與操作方式</summary><p>玩法改為「商店街」版本：先選擇店家，再看圖片、聽聲音，依序拼出注音。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示答案並亮起下一個按鍵；進階模式改為自行拼音；挑戰模式要輸入聲調。認識模式則是點出相同的注音符號。</p><p>語音使用瀏覽器內建中文朗讀，實際發音取決於裝置。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><button id="reset" class="btn">重設金幣與圖鑑</button></details>
 <div class="footer">注音小小商店街｜網頁版｜不需登入帳號遊玩</div>
@@ -62,7 +62,32 @@ function restartDeck(){ deck=shuffle(currentShop().items); symbolDeck=shuffle(sy
 function nextItem(){ if(mode==='symbols'){ if(!symbolDeck.length)symbolDeck=shuffle(symbols); symbolTarget=symbolDeck.shift(); current={w:symbolTarget,pic:'🔤',z:[symbolTarget]}; } else { if(!deck.length) deck=shuffle(currentShop().items); current=deck.shift(); } part=0; typed=''; hint=false; done=false; feedback=''; renderGame(); }
 function answer(){ return mode==='symbols' ? symbolTarget : (mode==='full'? current.z[part] : strip(current.z[part])); }
 function norm(s){ return s.endsWith('˙') ? '˙'+s.slice(0,-1) : s; }
-function speak(t){ try{ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) throw Error('unsupported'); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='zh-TW'; u.rate=.8; const voices=speechSynthesis.getVoices(); const v=voices.find(x=>String(x.lang).toLowerCase().replace('_','-')==='zh-tw'); if(v) u.voice=v; u.onstart=()=>{$('audioStatus').textContent='正在朗讀…';}; u.onend=()=>{$('audioStatus').textContent='可以再點一次喇叭聽題目。';}; u.onerror=(e)=>{ if(e.error!=='canceled'&&e.error!=='interrupted') $('audioStatus').textContent='語音未能播放，可以先看圖片與提示。';}; speechSynthesis.speak(u); $('audioStatus').textContent='已請求朗讀；若沒有聲音，請檢查 iPad 音量。'; }catch(e){ $('audioStatus').textContent='此開啟方式可能不支援語音朗讀。'; } }
+// Retain the utterance until playback ends and preload device voices.
+let liveUtterance=null, voiceCache=[], speechTimer=null, speechAttempt=0;
+const synth=window.speechSynthesis;
+function refreshVoices(){try{voiceCache=synth?synth.getVoices():[]}catch(e){voiceCache=[]}}
+refreshVoices(); if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',refreshVoices);
+function speak(t){
+ const status=$('audioStatus'), token=++speechAttempt;
+ clearTimeout(speechTimer);
+ try{
+  if(!synth||!window.SpeechSynthesisUtterance)throw Error('unsupported');
+  refreshVoices();
+  if(synth.speaking||synth.pending)synth.cancel();
+  if(synth.paused)synth.resume();
+  const u=new SpeechSynthesisUtterance(t); liveUtterance=u;
+  u.lang='zh-TW'; u.rate=0.85; u.volume=1; u.pitch=1;
+  const v=voiceCache.find(x=>String(x.lang).toLowerCase().replace(/_/g,'-')==='zh-tw'&&x.localService)||voiceCache.find(x=>String(x.lang).toLowerCase().replace(/_/g,'-')==='zh-tw');
+  if(v)u.voice=v;
+  const finish=()=>{if(token===speechAttempt){clearTimeout(speechTimer);liveUtterance=null;}};
+  u.onstart=()=>{if(token===speechAttempt){clearTimeout(speechTimer);status.textContent='正在朗讀… 如果聽不到，請關閉靜音並調高媒體音量。';}};
+  u.onend=()=>{if(token===speechAttempt){finish();status.textContent='朗讀已結束。若無聲音，請檢查靜音、音量或藍牙耳機。';}};
+  u.onerror=e=>{if(token===speechAttempt){finish();status.textContent='語音播放未成功（'+e.error+'）。請用 Safari 開啟，並檢查繁體中文語音。';}};
+  status.textContent='正在準備語音…';
+  speechTimer=setTimeout(()=>{if(token===speechAttempt){status.textContent='語音尚未開始。請關閉靜音、調高音量，再點一次喇叭。';}},3500);
+  synth.speak(u);
+ }catch(e){clearTimeout(speechTimer);status.textContent='此瀏覽器未能啟動語音，請使用 Safari 開啟。';}
+}
 function sayAll(){ if(mode==='symbols') speak(symbolTarget); else speak(current.w); }
 function sayPart(){ if(mode==='symbols') return; const unit=current.w[part] || current.w; if(current.z[part]&&current.z[part].startsWith('˙')) speak(current.w); else speak(unit); }
 function buildWord(){ $('word').replaceChildren(); if(mode==='symbols'){ const s=document.createElement('span'); s.className='current'; s.textContent=symbolTarget; $('word').append(s); return; } Array.from(current.w).forEach((ch,i)=>{ const span=document.createElement('span'); span.className = done || i<part ? 'past' : (i===part ? 'current' : ''); span.textContent=$('hideWords').checked&&!done?'●':ch; $('word').append(span); }); }
@@ -77,7 +102,7 @@ function updateMeta(){ $('coins').textContent='🪙 '+data.coins+' 枚'; $('coun
 function renderGame(){ buildShops(); $('roundLabel').textContent='題目 '+(round+1)+' / 5'; $('progress').replaceChildren(...Array.from({length:5},(_,i)=>{ const e=document.createElement('span'); if(i<round+(done?1:0)) e.className='on'; return e; })); $('customer').textContent=done?'買到了，謝謝你！':'小客人來買東西囉！'; $('itemIcon').textContent=current.pic; $('item').setAttribute('aria-label','點圖片聽題目'); buildWord(); $('sayPart').hidden=mode==='symbols'; $('instruction').textContent=done?'這一題完成了！':(mode==='symbols'?'找出相同的注音符號':('第 '+(part+1)+' 個字'+(mode==='full'?'・包含聲調':'・不用加聲調'))); $('keynote').textContent=mode==='full'?'一聲不加符號':(mode==='symbols'?'找一樣的符號':'不用加聲調'); buildSlots(); $('feedback').textContent=feedback; $('play').hidden=done; $('reward').hidden=!done; $('roundEnd').textContent=round===4 ? '這一輪 5 題完成，可以換下一間店逛逛。' : ''; $('next').textContent=round===4 ? '再逛下一輪' : '下一題'; drawKeys(); }
 function renderAll(){ updateMeta(); renderGame(); }
 $('mode').onchange=e=>{ mode=e.target.value; round=0; restartDeck(); };
-$('hideWords').onchange=renderGame; $('item').onclick=sayAll; $('sayAll').onclick=sayAll; $('sayPart').onclick=sayPart; $('hint').onclick=()=>{ hint=!hint; feedback=hint?'跟著亮起的按鍵試試看。':''; renderGame(); }; $('back').onclick=()=>{ typed=typed.slice(0,-1); feedback=''; renderGame(); }; $('clear').onclick=()=>{ typed=''; feedback=''; renderGame(); }; $('submit').onclick=submit; $('next').onclick=nextQuestion; $('reset').onclick=()=>{ if(confirm('要清除金幣與已收集圖鑑嗎？')){ data={coins:0,count:0,collected:[]}; save(); updateMeta(); } };
+$('testVoice').onclick=()=>speak('你好，歡迎來到小小商店街。'); $('hideWords').onchange=renderGame; $('item').onclick=sayAll; $('sayAll').onclick=sayAll; $('sayPart').onclick=sayPart; $('hint').onclick=()=>{ hint=!hint; feedback=hint?'跟著亮起的按鍵試試看。':''; renderGame(); }; $('back').onclick=()=>{ typed=typed.slice(0,-1); feedback=''; renderGame(); }; $('clear').onclick=()=>{ typed=''; feedback=''; renderGame(); }; $('submit').onclick=submit; $('next').onclick=nextQuestion; $('reset').onclick=()=>{ if(confirm('要清除金幣與已收集圖鑑嗎？')){ data={coins:0,count:0,collected:[]}; save(); updateMeta(); } };
 const keyboardRows=['1ㄅ 2ㄉ 3ˇ 4ˋ 5ㄓ 6ˊ 7˙ 8ㄚ 9ㄞ 0ㄢ -ㄦ','qㄆ wㄊ eㄍ rㄐ tㄔ yㄗ uㄧ iㄛ oㄟ pㄣ','aㄇ sㄋ dㄎ fㄑ gㄕ hㄘ jㄨ kㄜ lㄠ ;ㄤ','zㄈ xㄌ cㄏ vㄒ bㄖ nㄙ mㄩ ,ㄝ .ㄡ /ㄥ']; const keyMap={}; keyboardRows.join(' ').split(' ').forEach(x=>keyMap[x[0]]=x.slice(1)); document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||['INPUT','SELECT'].includes(document.activeElement.tagName)) return; if(e.key==='Enter'){ e.preventDefault(); done ? $('next').click() : submit(); } else if(e.key==='Backspace'){ e.preventDefault(); if(!done) $('back').click(); } else if(!done&&keyMap[e.key.toLowerCase()]){ e.preventDefault(); addKey(keyMap[e.key.toLowerCase()]); } else if(!done&&[...symbols,...tone].includes(e.key)){ e.preventDefault(); addKey(e.key); } });
 restartDeck(); renderAll();
 </script></body></html>
