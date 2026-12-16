@@ -62,7 +62,7 @@ body{background:radial-gradient(circle at 12% 3%,#fcf5e6 0,transparent 38%),line
 <p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p></div></section>
 <section class="panel market" id="decorPage" hidden><h2>裝飾小舖</h2><p>30 種裝飾，可以重複購買同款物品。每一件都能獨立拖曳，打造自己的街景。</p><div id="decorCategories" class="decorCategories" aria-label="裝飾分類"></div><p id="decorCount" class="decorCount"></p><div class="marketGrid" id="marketGrid"></div><p class="toast" id="marketMessage" role="status"></p><p class="note">也可以存金幣開新店：玩具店 30 枚，文具店 50 枚。已開店鋪不會再次收費。</p></section><section class="panel album" id="albumPage" hidden><h2>我的商品圖鑑</h2><p>完成訂單，就能把商品收進圖鑑。點已收集的商品可以重聽語音。</p><p class="collectionSummary" id="albumCount"></p><div id="collection"></div><div id="miniStreet" hidden></div></section>
 <details class="panel extras parent"><summary>家長說明與操作方式</summary><p>看圖片或聽客人點單，從貨架找出商品，依序拼出注音，再交貨。每筆訂單賺 10 枚金幣，每完成 5 筆額外獲得 10 枚，可購買街景裝飾或開新店。無倒數、無扣分、無付費或隨機抽獎。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示答案並亮起下一個按鍵；進階模式改為自行拼音；挑戰模式要輸入聲調。認識模式則是點出相同的注音符號。</p><p>公園第一次擴建 250 枚遊戲金幣，第二次 500 枚，之後每次增加 250 枚；原有土地保留。動物會走向已布置的設施並做出簡單的休息、遊玩或欣賞動畫。</p><p>語音使用全字庫國語單音 MP3，整個詞由各音節依序播放，並非自然連讀的詞語錄音。符號模式及備用語音使用裝置朗讀。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><div class="helpAudio"><button class="btn speak" id="testVoice" type="button">測試 MP3（飯）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div><button id="reset" class="btn">重設遊戲進度</button></details>
-<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">注音小小商店街｜貼紙娃娃小鎮 3.6｜不需登入帳號遊玩</div>
+<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">注音小小商店街｜貼紙娃娃小鎮 3.7｜不需登入帳號遊玩</div>
 <noscript><p>此遊戲需要 JavaScript。請使用 Safari 或 Chrome 開啟網站。</p></noscript></main>
 <script src="audio/part1.js"></script>
 <script src="audio/part2.js"></script>
@@ -81,7 +81,8 @@ body{background:radial-gradient(circle at 12% 3%,#fcf5e6 0,transparent 38%),line
 <script src="audio/extra10.js"></script>
 <script src="audio/extra11.js"></script>
 <script src="sticker-art-assets.js?v=1"></script>
-<script src="street-art.js?v=6"></script>
+<script src="sticker-items.js?v=1"></script>
+<script src="street-art.js?v=7"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
