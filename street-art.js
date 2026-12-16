@@ -23,15 +23,23 @@ const cake=()=>p('M17 48L76 19 105 35 105 78 17 78Z','#ebc18a')+p('M17 48L76 19 
 const pencil=(f=gold)=>g('rotate(32 60 50)',p('M51 15H69V72L60 89 51 72Z',f)+r(51,9,18,11,pink,3)+p('M51 72H69L60 89Z','#e9c7a1')+p('M57 83H63L60 89Z',ink)+l('M57 22v46','#fff3cd',3));
 const book=(f=blue)=>g('rotate(-7 60 50)',r(25,16,70,72,f,6)+r(33,20,59,61,'#fff8e5',3)+r(26,16,65,63,f,5)+l('M35 17v62','#fff5d7',2.8)+r(45,30,36,21,'#fff8e5',3,'none')+l('M50 37h26M50 44h18','#b7a08b',2));
 const ball=()=>c(60,49,35,gold)+p('M60 14Q28 50 60 84Q92 50 60 14Z',pink)+p('M25 50Q60 35 95 50Q60 65 25 50Z',blue)+l('M60 14Q28 50 60 84','#fff6d8',3);
-const face=(kind='bear',coat='#b68760')=>{
-let ears='',head=coat,inner='#efbaae',patch='';
-if(kind==='rabbit'){head='#fff1db';ears=e(40,22,11,23,head)+e(80,22,11,23,head)+e(40,22,5,15,inner,'none')+e(80,22,5,15,inner,'none')}
-else if(kind==='cat'||kind==='fox'){head=kind==='fox'?'#d98d53':'#d8bba0';ears=p('M24 43L23 8 49 31Z',head)+p('M96 43L97 8 71 31Z',head)+p('M29 30L28 16 41 31Z',inner,'none')+p('M91 30L92 16 79 31Z',inner,'none');if(kind==='fox')patch=p('M25 55Q40 39 60 60Q80 39 95 55Q91 79 60 82Q29 79 25 55Z','#fff0db','none')}
-else if(kind==='dog'){head='#edd0a0';ears=e(25,44,12,26,'#a77955')+e(95,44,12,26,'#a77955')}
-else if(kind==='panda'){head='#fff4df';ears=c(30,29,14,'#655d55')+c(90,29,14,'#655d55');patch=e(43,52,12,15,'#716960','none')+e(77,52,12,15,'#716960','none')}
-else if(kind==='koala'){head='#b3c1bd';ears=c(26,37,19,head)+c(94,37,19,head)+c(26,37,11,'#e4ccc4','none')+c(94,37,11,'#e4ccc4','none')}
-else{ears=c(28,30,15,head)+c(92,30,15,head)+c(28,30,8,'#dfb0a0','none')+c(92,30,8,'#dfb0a0','none')}
-return ears+e(60,55,39,32,head)+patch+c(44,52,3.6,ink,'none')+c(76,52,3.6,ink,'none')+e(60,62,kind==='koala'?5:4,kind==='koala'?8:3,ink,'none')+l('M60 65q-5 8 -10 4M60 65q5 8 10 4',ink,2)+e(34,64,6,3,'#efaaa0','none')+e(86,64,6,3,'#efaaa0','none')};
+/* Soft sculpted sticker faces, expressive features and individually drawn details. */
+const animalKinds={'小兔':'rabbit','小熊':'bear','小貓':'cat','小狗':'dog','狐狸':'fox','熊貓':'panda','無尾熊':'koala'};
+const animalCoats={rabbit:'#fff0dd',bear:'#c3976e',cat:'#e6c6a8',dog:'#f5d7a6',fox:'#e3a167',panda:'#fff4df',koala:'#c0cdca'};
+const face=(kind='bear',coat=animalCoats[kind]||'#c3976e')=>{
+let ears='',patch='',detail='',head=coat;
+if(kind==='rabbit'){ears=p('M34 39Q17 8 28 1Q39 -5 48 15L55 34Z',head)+p('M65 34Q72 -2 86 2Q99 5 84 40Z',head)+p('M34 29Q26 11 31 7Q37 4 43 21L45 31Z','#efb3b5','none')+p('M73 30Q77 7 84 8Q90 11 82 32Z','#efb3b5','none');detail=p('M79 33Q62 16 65 13Q72 10 79 20Q87 7 94 13Q96 19 84 33Z','#ef9aa7')+e(80,24,6,5,'#f7bfc3')}
+else if(kind==='cat'||kind==='fox'){ears=p('M26 48Q17 23 20 6Q35 11 49 33Z',head)+p('M72 33Q85 10 101 7Q104 25 94 48Z',head)+p('M26 13L43 34 29 39Z','#efb6ad','none')+p('M95 14L77 34 92 38Z','#efb6ad','none');if(kind==='fox')patch=p('M20 56Q38 41 60 62Q82 41 100 56Q98 84 60 89Q22 84 20 56Z','#fff2dc','none');else detail=p('M43 30q5 13 9 5l2 -12M62 24l2 12q4 7 8 -6','#b99a7f','none')+l('M24 66l-8 -3M24 72l-8 2M96 66l8 -3M96 72l8 2','#987861',1.7)}
+else if(kind==='dog'){ears=p('M37 31Q8 22 10 48Q10 76 27 77Q42 70 37 31Z','#b98252')+p('M83 31Q112 22 110 48Q110 76 93 77Q78 70 83 31Z','#b98252');patch=e(76,50,15,19,'#e5ae79','none');detail=p('M25 28Q27 9 61 9Q89 9 94 31Q66 38 25 28Z','#e9bb75')+p('M22 27Q60 20 98 29L95 36Q61 41 22 34Z','#c99659')+l('M36 19q22 -8 42 0','#f9e3b6',3)}
+else if(kind==='panda'){ears=c(29,29,16,'#6e625e')+c(91,29,16,'#6e625e')+c(29,28,8,'#9b8279','none')+c(91,28,8,'#9b8279','none');patch=g('rotate(22 42 54)',e(42,54,14,17,'#766966','none'))+g('rotate(-22 78 54)',e(78,54,14,17,'#766966','none'))}
+else if(kind==='koala'){ears=p('M40 47Q12 56 6 30Q2 9 24 9Q43 10 44 33Z',head)+p('M80 47Q108 56 114 30Q118 9 96 9Q77 10 76 33Z',head)+e(24,28,13,15,'#eed0c6','none')+e(96,28,13,15,'#eed0c6','none');detail=p('M51 28q-10 -11 -3 -18q7 3 12 12q7 -13 13 -9q3 7 -7 15Z',head)}
+else{ears=c(25,28,16,head)+c(95,28,16,head)+c(25,28,9,'#e9b3a0','none')+c(95,28,9,'#e9b3a0','none');detail=l('M44 29q12 -7 24 -3','#e5b994',3.5)}
+const outline=p('M20 49Q20 29 43 27Q50 24 60 26Q71 24 79 28Q101 32 101 52Q111 73 89 84Q78 91 60 90Q42 91 28 83Q10 73 20 49Z',head);
+const muzzle=(kind==='bear'||kind==='dog')?e(60,67,19,13,'#f9e3bd','none'):'';
+const eyes=[42,78].map(x=>'<g class="blink-eye">'+e(x,55,4.6,6.3,'#654a3d','none')+c(x-1.3,52.9,1.6,'#fffaf2','none')+'</g>').join('');
+const mouth=kind==='koala'?e(60,60,6.5,10,'#6c5650')+l('M55 72q5 4 10 0',ink,1.8):p('M55 61Q60 58 65 61Q65 66 60 67Q55 66 55 61Z','#7d5447','none')+p('M52 68Q60 75 68 68Q65 81 60 78Q55 80 52 68Z','#925c4b')+e(60,75,4,2.4,'#f5a5a4','none');
+return ears+outline+patch+muzzle+e(30,67,9,5,'#f0aaa5','none')+e(90,67,9,5,'#f0aaa5','none')+eyes+mouth+detail+l('M29 45q2 -9 12 -12','#fff3de',3.5);
+};
 const bear=()=>e(60,65,22,22,'#ba936b')+e(37,76,10,11,'#ba936b')+e(83,76,10,11,'#ba936b')+g('translate(15 -1) scale(.75)',face())+p('M52 63L60 67 68 63V73L60 69 52 73Z',pink);
 const A={
 '蛋餅':g('rotate(-12 60 50)',r(13,29,80,44,brown,17)+l('M24 38q24 -9 53 0M24 54q22 -8 49 0','#f8d99a',5)+e(91,51,16,22,gold)+e(91,51,10,15,'#fff1ae')+l('M89 41l7 17M86 51l12 -5',green,3)),
@@ -115,5 +123,31 @@ statue:r(34,73,52,13,'#c6c6b8',3)+r(43,65,34,9,'#deddd0',3)+g('translate(13 2) s
 const shop=(color,word,locked=false)=>'<svg viewBox="0 0 180 150" aria-hidden="true">'+e(90,139,77,7,'#b5c1a2','none')+r(24,38,132,96,'#f9e9cd',5)+p('M15 42L36 14H144L165 42Z',color)+l('M45 19h91','#ffecd6',3)+r(39,49,102,19,'#fff8ea',3)+p('M24 72H156L165 94Q153 103 142 94Q130 103 118 94Q106 103 94 94Q82 103 70 94Q58 103 46 94Q34 103 15 94Z',color)+[0,2,4].map(i=>p('M'+(24+22*i)+' 72h22l1 22q-11 9 -23 0Z','#fff8e8','none')).join('')+r(36,98,48,29,'#d7e9df',3)+r(99,96,37,38,'#b99772',4)+c(128,117,2.8,cream,'none')+l('M60 99v26M36 111h48','#fffaf0',3)+r(46,52,88,13,color,3,'none')+(locked?g('translate(70 89)',r(0,12,40,27,'#a5a196',5)+p('M8 12V5Q8 -7 20 -7Q32 -7 32 5V12','none','#77766d',5)+c(20,25,4,cream,'none')):g('translate(50 47) scale(.37)',A[word]||''))+'</svg>';
 const bag=(word)=>svg(p('M25 34H95L101 88H19Z','#d5b084')+p('M43 36V23Q43 8 60 8Q77 8 77 23V36','none',ink,4)+r(43,48,34,26,'#fff5dc',5,'none')+g('translate(46 49) scale(.23)',A[word]||''));
 const animal=(name)=>{const kinds={'小兔':'rabbit','小熊':'bear','小貓':'cat','小狗':'dog','狐狸':'fox','熊貓':'panda','無尾熊':'koala'};return svg(face(kinds[name]),false)};
-window.StreetArt={item:(word)=>A[word]?svg(A[word]):null,has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal,shop,decor:id=>D[id]?svg(D[id]):'',bag};
+/* Independently illustrated full-body sticker dolls with outfits and accessories. */
+const resident=(name)=>{
+ const kind=animalKinds[name]||'bear',coat=animalCoats[kind],cloth={rabbit:'#e7a0ad',bear:'#82b6ce',cat:'#b9a5d6',dog:'#e9bc75',fox:'#98b98a',panda:'#e5a98a',koala:'#92bcb8'}[kind];
+ const tail=kind==='fox'?p('M81 99Q119 83 115 111Q107 129 79 116Z',coat)+p('M104 94Q122 95 115 111Q111 120 102 120Q111 108 104 94Z',cream,'none'):kind==='cat'?l('M82 111q35 4 28 -19',coat,10):kind==='dog'?p('M78 103Q104 85 104 103Q100 120 79 115Z','#b98252'):kind==='rabbit'?c(83,111,10,coat):'';
+ const feet=p('M34 112Q24 120 32 126Q44 130 51 121L51 112Z',coat)+p('M69 112V121Q78 130 90 126Q98 120 86 112Z',coat);
+ const body=p('M42 79Q29 91 32 108Q36 119 60 119Q84 119 88 108Q91 91 78 79Z',cloth);
+ const arms=p('M37 84Q22 88 23 101Q27 110 36 102L42 92Z',coat)+p('M83 84Q98 88 97 101Q93 110 84 102L78 92Z',coat);
+ let outfit='';
+ if(kind==='bear')outfit=p('M38 82L48 83 48 98H72V83L82 82 85 114Q60 123 35 114Z','#739dbd')+r(48,100,24,13,'#9cc6d8',5)+c(45,91,2.8,gold)+c(75,91,2.8,gold);
+ else if(kind==='rabbit')outfit=p('M40 86L80 86 91 116Q60 125 29 116Z','#edb4bd')+l('M43 104q17 7 34 0','#fff1df',2.5)+c(60,97,4,cream,'none');
+ else if(kind==='dog')outfit=p('M40 83L60 92 80 83 68 104 60 98 52 104Z','#f9e5b6')+p('M49 93L60 97 71 93 70 103 60 100 50 103Z','#b78957')+r(79,105,14,11,'#b78957',4);
+ else if(kind==='cat')outfit=p('M40 86L80 86 85 106Q60 113 35 106Z',cloth)+l('M40 95q20 10 40 0','#f5eadb',3)+p('M48 84L60 96 72 84Z','#f5eadb');
+ else if(kind==='fox')outfit=p('M42 83L60 95 78 83 70 103 60 100 50 103Z','#f4ebce')+r(50,104,20,9,'#b0c995',3);
+ else if(kind==='panda')outfit=p('M43 83L60 91 77 83 82 115Q60 120 38 115Z','#edb894')+p('M51 97q9-12 18 0q-9 14 -18 0Z','#fff0d5','none');
+ else outfit=p('M39 83L60 94 81 83 77 112Q60 117 43 112Z','#9bc8be')+r(48,100,24,12,'#e1efe0',4);
+ return '<svg viewBox="-5 -6 130 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="walker">'+tail+feet+body+arms+outfit+g('translate(5 -1) scale(.92)',face(kind))+'</g></svg>';
+};
+let stickerSeq=0;
+function sticker(raw){
+ const id='st'+(++stickerSeq),defs=[],fills=new Map();
+ const shade=(hex,k)=>'#'+[1,3,5].map(n=>{const v=parseInt(hex.slice(n,n+2),16);return Math.round(k>0?v+(255-v)*k:v*(1+k)).toString(16).padStart(2,'0')}).join('');
+ let s=raw.replace(/fill="(#[0-9a-fA-F]{6})"/g,(all,col)=>{const rgb=[1,3,5].map(n=>parseInt(col.slice(n,n+2),16));if(Math.max(...rgb)<145)return all;if(!fills.has(col)){const gid=id+'g'+fills.size;fills.set(col,gid);defs.push('<linearGradient id="'+gid+'" x1="0" y1="0" x2=".55" y2="1"><stop offset="0%" stop-color="'+shade(col,.23)+'"/><stop offset="57%" stop-color="'+col+'"/><stop offset="100%" stop-color="'+shade(col,-.09)+'"/></linearGradient>')}return 'fill="url(#'+fills.get(col)+')"'}); 
+ const m=s.match(/^<svg[^>]*>/);if(!m)return raw;
+ const open=m[0].replace(/viewBox="0 0 120 100"/,'viewBox="-5 -5 130 110"').replace(/viewBox="0 0 180 150"/,'viewBox="-5 -5 190 160"');
+ return open+'<defs>'+defs.join('')+'<filter id="'+id+'outline" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.7" result="wide"/><feFlood flood-color="#fffdf5" result="white"/><feComposite in="white" in2="wide" operator="in" result="border"/><feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#'+id+'outline)">'+s.slice(m[0].length,-6)+'</g></svg>';
+}
+window.StreetArt={item:(word)=>A[word]?sticker(svg(A[word])):null,has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>sticker(animal(name)),resident:name=>sticker(resident(name)),shop:(...args)=>sticker(shop(...args)),decor:id=>D[id]?sticker(svg(D[id])):'',bag:word=>sticker(bag(word))};
 })();
