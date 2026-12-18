@@ -98,11 +98,12 @@ function showScreen(s){
 function loadRecordings(){
  if(loadState!=='idle')return;
  loadState='loading';
- const files=undefined;
+ const files=["audio/focus1.js","audio/focus2.js","audio/focus3.js","audio/focus4.js","audio/focus5.js","audio/focus6.js","audio/focus7.js","audio/focus8.js","audio/focus9.js","audio/focus10.js","audio/focus11.js","audio/focus12.js","audio/focus13.js","audio/focus14.js"];
+ const timer=setTimeout(()=>{if(loadState==='loading'){loadState='partial';if(page==='focus'&&screen==='menu')menu()}},12000);
  Promise.allSettled(files.map(path=>new Promise((resolve,reject)=>{
   const script=document.createElement('script');script.src=path+'?v=312';script.onload=resolve;script.onerror=reject;document.head.append(script);
  }))).then(()=>{
-  loadState=questions.every(q=>window.SHOP_AUDIO?.[q.correct.audio])?'ready':'partial';
+  clearTimeout(timer);loadState=questions.every(q=>window.SHOP_AUDIO?.[q.correct.audio])?'ready':'partial';
   if(page==='focus'&&screen==='menu')menu();
  });
 }
