@@ -174,10 +174,12 @@ function bitmapSize(key){
 function decorBitmap(id){for(const key of ['decor:'+id,id]){const size=bitmapSize(key);if(size)return {key,size}}return null}
 // New high-resolution watercolor stickers, each with its native aspect ratio.
 const extraDecor={"arch":[405,386],"vegetable":[423,263],"greenhouse":[436,387],"scarecrow":[376,415],"bicycle":[414,339],"foodtruck":[444,372],"phonebooth":[341,415],"clocktower":[354,416],"tent":[432,392],"birdhouse":[287,407],"telescope":[322,380],"well":[368,384],"seesaw":[422,298],"train":[475,312],"trampoline":[401,284],"climber":[461,388]};
+const extraDecor322={"beehive":[392,393],"toolsrack":[398,385],"birdbath":[350,351],"flowercart":[413,323],"gazebo":[398,403],"maze":[430,375],"busstop":[421,352],"newsstand":[422,399],"bookexchange":[352,421],"trafficlight":[269,427],"recycling":[427,335],"musicstage":[441,396],"easel":[396,411],"balloon":[385,418],"cinema":[440,370],"grill":[380,412],"kite":[373,405],"swanboat":[414,340],"ferriswheel":[383,409],"teacups":[417,387],"pirateship":[435,396],"soccer":[441,284],"basketball":[420,409],"ringtoss":[443,401]};
+Object.assign(extraDecor,extraDecor322);
 function extraDecorArt(id){
  const size=extraDecor[id];if(!size)return null;
  const [w,h]=size;
- return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="art/decor-321-'+id+'.webp" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/></svg>';
+ return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="art/decor-'+(Object.hasOwn(extraDecor322,id)?'322':'321')+'-'+id+'.webp" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/></svg>';
 }
 function decorRatio(id){const extra=extraDecor[id];if(extra)return extra[0]/extra[1];const vector=window.StreetParkMotion?.ratio(id);if(vector)return vector;const a=decorBitmap(id);return a?a.size[0]/a.size[1]:130/110}
 function decorArt(id){
