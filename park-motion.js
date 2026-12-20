@@ -25,33 +25,66 @@ function fountain(){
  '<g stroke="#e6ffff" stroke-width="2" stroke-linecap="round"><path d="M43 130l-5 -6m5 6l6 -6M197 130l-5 -6m5 6l5 -6M64 124l-4 -4m4 4l4 -4M176 124l-4 -4m4 4l4 -4" fill="none"/></g>'+
  '<g fill="#fff9e9" opacity=".9"><circle cx="37" cy="150" r="1.5"/><circle cx="53" cy="160" r="1.7"/><circle cx="188" cy="161" r="1.7"/><circle cx="204" cy="150" r="1.5"/></g></svg>';
 }
-function pony(id,body,mane,saddle){
- const g=k=>fill(id,k);
- return '<g stroke="#9b735c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">'+
- '<path d="M-24 0Q-39 -15 -42 -3Q-45 10 -33 17Q-36 8 -25 9" fill="'+mane+'"/>'+
- '<path d="M-18 12L-24 28Q-25 32 -20 32L-12 30 -8 16M11 13L13 30Q14 35 19 34L25 32 20 13" fill="'+body+'"/>'+
- '<path d="M-25 -4Q-27 -18 -8 -19Q7 -20 16 -10Q17 -22 22 -33Q28 -39 35 -32L40 -29Q45 -26 43 -21L49 -16Q53 -12 49 -7Q45 -2 35 -7L29 -10Q26 8 17 15Q6 24 -10 20Q-28 17 -25 -4Z" fill="'+body+'"/>'+
- '<path d="M18 -14Q12 -27 21 -36Q27 -43 33 -34Q23 -28 25 -20Q23 -13 18 -14Z" fill="'+mane+'"/>'+
- '<path d="M24 -31L23 -42Q27 -44 30 -35M34 -31L37 -39Q41 -38 40 -29" fill="'+body+'"/>'+
- '<path d="M-15 -12Q-5 -19 7 -12L14 -2Q7 5 -9 2L-18 -3Z" fill="'+saddle+'"/><path d="M-10 -5Q0 -1 9 -4M1 4L1 10" stroke="#e1af66" stroke-width="2.5" fill="none"/>'+
- '<path d="M-18 -10Q-9 -14 -5 -13" stroke="#fff9e7" stroke-width="3.2" opacity=".78" fill="none"/>'+
- '<ellipse cx="43" cy="-10" rx="5" ry="3.5" fill="#f4c5b3" stroke="none"/><ellipse cx="34" cy="-24" rx="2.1" ry="2.7" fill="#644c3c" stroke="none"/><circle cx="34.6" cy="-24.8" r=".7" fill="#fff" stroke="none"/><circle cx="45.5" cy="-14" r="1.1" fill="#966b59" stroke="none"/>'+
- '<path d="M-25 29L-14 27M13 31L24 30" stroke="#b88c70" stroke-width="3.4"/>'+
- '<path d="M34 -14q-2 1 -4 0" stroke="#efb19e" stroke-width="2.6" fill="none"/>'+
+function pony(id,body,mane,saddle,i){
+ const g=k=>fill(id,k+i);
+ const outline='#a98471';
+ return '<g stroke="'+outline+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">'+
+ // A fluffy, curved tail; stubby little legs tucked beneath the plush body.
+ '<path d="M-25 -3C-35 -20 -47 -11 -46 -2C-46 6 -42 12 -45 23C-33 23 -30 15 -32 9Q-27 14 -22 7Z" fill="'+g('ponyMane')+'"/>'+
+ '<path d="M-38 -6Q-43 -3 -39 5Q-36 13 -41 18M-34 -3Q-33 0 -33 4" stroke="#fff2e3" opacity=".65" fill="none" stroke-width="1.8"/>'+
+ '<path d="M-12 13Q-10 22 -12 27Q-11 30 -6 30L1 29Q4 27 1 23L0 12M15 12Q18 22 18 26Q18 29 23 29H29Q32 27 29 23L27 10" fill="'+g('ponyBody')+'" opacity=".77"/>'+
+ '<path d="M-17 12Q-17 23 -22 27Q-22 32 -16 32H-9Q-5 31 -5 26L-6 13M10 12Q15 21 13 27Q12 32 18 32H25Q29 30 25 24L23 8" fill="'+g('ponyBody')+'"/>'+
+ '<path d="M-22 27Q-14 26 -6 27L-6 30Q-10 34 -20 31Z M13 27Q20 26 26 26L27 30Q22 34 14 31Z" fill="'+mane+'" stroke="none"/>'+
+ // Soft round body and a short, cuddly neck.
+ '<path d="M-30 -1C-30 -16 -18 -21 -5 -19C5 -19 11 -15 16 -10L20 -18Q34 -18 33 -2C33 13 15 23 -3 22C-19 23 -31 16 -30 -1Z" fill="'+g('ponyBody')+'"/>'+
+ '<ellipse cx="-17" cy="-7" rx="8" ry="5" fill="#fff9ee" opacity=".48" stroke="none"/>'+
+ // Saddle with a scalloped blanket edged in cream and a little heart.
+ '<path d="M-18 -15Q-7 -22 6 -15Q10 -9 9 4Q3 10 -3 5Q-9 9 -16 3Q-20 -3 -18 -15Z" fill="'+g('ponySaddle')+'"/>'+
+ '<path d="M-17 -12Q-7 -17 6 -12L6 -8Q-6 -12 -17 -8Z" fill="#fff2cf" stroke="none" opacity=".95"/>'+
+ '<path d="M-8 -3C-12 -8 -17 -1 -8 4C1 -1 -4 -8 -8 -3Z" fill="#fff8e5" stroke="none"/>'+
+ // Fluffy scalloped mane behind an oversized baby-pony head.
+ '<path d="M14 7C7 8 1 3 3 -4C-3 -2 -5 -10 1 -15C0 -22 4 -27 10 -32C5 -42 16 -49 23 -43C31 -50 39 -43 37 -37C45 -35 43 -25 37 -23L32 -9Q22 9 14 7Z" fill="'+g('ponyMane')+'"/>'+
+ '<path d="M14 -26Q8 -33 16 -36M11 -23Q5 -13 10 -7Q15 -2 12 4" stroke="#fff3e7" stroke-width="2" opacity=".55" fill="none"/>'+
+ // A pair of short rounded ears, with rosy centres.
+ '<path d="M17 -36C11 -44 13 -52 16 -50Q24 -48 25 -36M30 -38C32 -46 37 -51 39 -48Q42 -39 36 -32" fill="'+g('ponyBody')+'"/>'+
+ '<path d="M17 -46Q21 -43 21 -38M35 -40L37 -45" stroke="#f1b4aa" stroke-width="3.1" fill="none"/>'+
+ // Plump forehead, tiny muzzle, cheek and eye. The short round nose keeps the
+ // silhouette recognisably equine, rather than a generic round animal face.
+ '<path d="M13 -28C14 -39 24 -43 34 -39C43 -36 45 -27 44 -22C53 -20 54 -9 47 -5C38 1 24 -3 18 -10C11 -15 10 -21 13 -28Z" fill="'+g('ponyBody')+'"/>'+
+ '<path d="M36 -18C43 -21 50 -19 51 -13C52 -7 46 -4 39 -5C33 -6 30 -12 36 -18Z" fill="#fff0df" stroke="#d0a991" stroke-width="1.1"/>'+
+ '<path d="M12 -28C11 -36 19 -43 28 -41C34 -41 38 -37 37 -33C35 -27 28 -25 25 -32C24 -26 18 -25 16 -30C14 -28 12 -28 12 -28Z" fill="'+g('ponyMane')+'"/>'+
+ '<path d="M17 -35Q22 -39 27 -36M29 -37Q32 -36 33 -34" stroke="#fff4e7" stroke-width="1.8" opacity=".72" fill="none"/>'+
+ '<ellipse cx="29.7" cy="-23.1" rx="4.6" ry="5.8" fill="#654939" stroke="none"/>'+
+ '<circle cx="28.4" cy="-25.5" r="1.65" fill="#fffdf3" stroke="none"/><circle cx="31.3" cy="-21.1" r=".82" fill="#f7d7bc" stroke="none"/>'+
+ '<path d="M26 -28L24 -30M30 -29L30 -31" stroke="#735140" stroke-width="1.2" fill="none"/>'+
+ '<ellipse cx="25" cy="-14.9" rx="4.7" ry="2.9" fill="#eda5a2" opacity=".62" stroke="none"/>'+
+ '<circle cx="46" cy="-14.3" r="1.2" fill="#ba8c76" stroke="none"/>'+
+ '<path d="M45 -9Q41 -6.2 37.5 -9" stroke="#a77c65" stroke-width="1.25" fill="none"/>'+
+ // A miniature bow brings the original pastel shop-sticker aesthetic back.
+ '<path d="M11 -10Q5 -16 4 -11Q2 -5 11 -6Q13 -2 18 0Q23 -4 16 -9Q23 -12 20 -16Q14 -17 11 -10Z" fill="'+saddle+'" stroke="#b68772" stroke-width="1.1"/>'+
+ '<circle cx="12.5" cy="-8.5" r="2.7" fill="#fff3cf" stroke="#c49a79" stroke-width=".9"/>'+
+ '<path d="M-10 19Q-5 20 -1 19" stroke="#fff6e3" stroke-width="1.6" fill="none" opacity=".8"/>'+
  '</g>';
 }
 function carousel(){
- const id='pmc'+(++seq)+'-',g=k=>fill(id,k),colors=[['#fff0cd','#d7aa76','#f4abaf'],['#f6c4c4','#d89b75','#f4dc98'],['#cbe2ce','#9fbf9e','#efad96'],['#e6d6ef','#bba5bc','#e5b86f']];
+ const id='pmc'+(++seq)+'-',g=k=>fill(id,k),colors=[['#fff0cd','#d9a677','#f0aeb4'],['#ffd9dd','#c28d75','#f3d59c'],['#d9eedc','#9cbeae','#e9b89e'],['#e9d9f1','#b79eba','#f0c788']];
+ const ponyColors=[
+  [['#fffdf2','#fff0d2','#e8cda5'],['#f2d8ac','#dbb17e','#bc895e'],['#fbd6d7','#eaa3ad','#d9989f']],
+  [['#fff1ef','#ffd9dc','#e9b1b4'],['#f2ceb3','#d7a78e','#b98069'],['#fff1c7','#f0cf8e','#d7af7d']],
+  [['#f4fff0','#d9eedc','#b6d7bf'],['#d0e6cd','#a5c9ad','#88ad98'],['#fde5d2','#f2bd9f','#dca68c']],
+  [['#fcf3ff','#eadbf4','#cdb9dd'],['#e0cde9','#bba2c6','#a58bac'],['#ffedbf','#f0cb92','#d6af7b']]
+ ];
+ const ponyGradients=Object.fromEntries(ponyColors.flatMap((c,i)=>[['ponyBody'+i,c[0]],['ponyMane'+i,c[1]],['ponySaddle'+i,c[2]]]));
  const phases=[0,-3,-6,-9];
  // Separate rear and front twins share orbit and phase so the pillars and ponies
  // pass correctly behind the center post and in front of it.
  const group=(front)=>colors.map((c,i)=>{
   const stage=(4-i)%4,staticTransforms=['translate(0 -10) scale(.67)','translate(57 0) scale(.78)','translate(0 12) scale(.96)','translate(-57 0) scale(.78)'];
   const staticVisible=(front?(stage===1||stage===2):(stage===0||stage===3))?1:0;
-  return '<g transform="translate(120 137)"><g class="pm-orbit '+(front?'pm-front':'pm-back')+'" style="--orbit-delay:'+phases[i]+'s" transform="'+staticTransforms[stage]+'" opacity="'+staticVisible+'"><path d="M0 -72V48" stroke="#b7834e" stroke-width="5" stroke-linecap="round"/><path d="M-1 -72V48" stroke="#f5d18a" stroke-width="2" stroke-linecap="round"/><g class="pm-pony-bob" style="--bob-delay:'+(-i*.45)+'s"><g transform="'+(front?'scale(-.86 .86)':'scale(.86)')+'">'+pony(id,...c)+'</g></g></g></g>';
+  return '<g transform="translate(120 137)"><g class="pm-orbit '+(front?'pm-front':'pm-back')+'" style="--orbit-delay:'+phases[i]+'s" transform="'+staticTransforms[stage]+'" opacity="'+staticVisible+'"><path d="M0 -72V48" stroke="#b7834e" stroke-width="5" stroke-linecap="round"/><path d="M-1 -72V48" stroke="#f5d18a" stroke-width="2" stroke-linecap="round"/><g class="pm-pony-bob" style="--bob-delay:'+(-i*.45)+'s"><g transform="'+(front?'scale(-.86 .86)':'scale(.86)')+'">'+pony(id,...c,i)+'</g></g></g></g>';
  }).join('');
  const bulbs=Array.from({length:13},(_,i)=>'<circle class="pm-bulb" cx="'+(25+i*15.8).toFixed(1)+'" cy="'+(191+6*Math.sin(i/12*Math.PI)).toFixed(1)+'" r="3.2" fill="#fff3bb" stroke="#c58674" stroke-width="1" style="--bulb-delay:-'+(i*.19).toFixed(2)+'s"/>').join('');
- return '<svg class="pm-facility pm-carousel" viewBox="0 0 240 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs(id,{roof:['#ffd8d2','#f2a0a5','#d98589'],cream:['#fff8df','#fce6bd','#dfb578'],red:['#f8c6b5','#e6a39b','#d78883'],gold:['#ffedab','#ecc178','#bb864e'],deck:['#fff2cd','#e5c294','#dbab85'],pole:['#fff0b7','#dfad67','#bd915e'],floor:['#f5d8b8','#efc1a6','#e3a592']})+'</defs>'+
+ return '<svg class="pm-facility pm-carousel" viewBox="0 0 240 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs(id,{roof:['#ffd8d2','#f2a0a5','#d98589'],cream:['#fff8df','#fce6bd','#dfb578'],red:['#f8c6b5','#e6a39b','#d78883'],gold:['#ffedab','#ecc178','#bb864e'],deck:['#fff2cd','#e5c294','#dbab85'],pole:['#fff0b7','#dfad67','#bd915e'],floor:['#f5d8b8','#efc1a6','#e3a592'],...ponyGradients})+'</defs>'+
  '<ellipse cx="120" cy="203" rx="105" ry="11" fill="#9a866c" opacity=".18"/>'+
  '<path d="M11 181Q11 160 44 149Q79 136 120 136Q161 136 196 149Q229 160 229 181L230 193Q226 210 120 213Q14 210 10 193Z" fill="'+g('red')+'" stroke="#fffdf5" stroke-width="9" stroke-linejoin="round"/>'+
  '<path d="M14 180Q14 162 47 152Q79 140 120 140Q161 140 193 152Q226 162 226 180L226 193Q222 209 120 211Q18 208 14 193Z" fill="'+g('red')+'" stroke="#b27d65" stroke-width="2.4"/><ellipse cx="120" cy="173" rx="106" ry="32" fill="'+g('deck')+'" stroke="#b68c65" stroke-width="2.5"/><ellipse cx="120" cy="171" rx="95" ry="24" fill="'+g('floor')+'" stroke="#ddab80" stroke-width="1.8"/>'+
