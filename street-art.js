@@ -172,10 +172,17 @@ function bitmapSize(key){
  }catch(e){}return [120,100]
 }
 function decorBitmap(id){for(const key of ['decor:'+id,id]){const size=bitmapSize(key);if(size)return {key,size}}return null}
-function decorRatio(id){const vector=window.StreetParkMotion?.ratio(id);if(vector)return vector;const a=decorBitmap(id);return a?a.size[0]/a.size[1]:130/110}
+// New high-resolution watercolor stickers, each with its native aspect ratio.
+const extraDecor={"arch":[405,386],"vegetable":[423,263],"greenhouse":[436,387],"scarecrow":[376,415],"bicycle":[414,339],"foodtruck":[444,372],"phonebooth":[341,415],"clocktower":[354,416],"tent":[432,392],"birdhouse":[287,407],"telescope":[322,380],"well":[368,384],"seesaw":[422,298],"train":[475,312],"trampoline":[401,284],"climber":[461,388]};
+function extraDecorArt(id){
+ const size=extraDecor[id];if(!size)return null;
+ const [w,h]=size;
+ return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="art/decor-321-'+id+'.webp" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/></svg>';
+}
+function decorRatio(id){const extra=extraDecor[id];if(extra)return extra[0]/extra[1];const vector=window.StreetParkMotion?.ratio(id);if(vector)return vector;const a=decorBitmap(id);return a?a.size[0]/a.size[1]:130/110}
 function decorArt(id){
- const animated=window.StreetParkMotion?.decor(id);if(animated)return animated;const a=decorBitmap(id);
+ const animated=window.StreetParkMotion?.decor(id);if(animated)return animated;const extra=extraDecorArt(id);if(extra)return extra;const a=decorBitmap(id);
  return (a?raster(a.key,...a.size):null)||(D[id]?sticker(svg(D[id])):'')
 }
-window.StreetArt={item:(word)=>raster('item:'+word,120,100)||(A[word]?sticker(svg(A[word])):null),has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>raster(animalKinds[name],120,130)||sticker(animal(name)),resident:name=>raster(animalKinds[name],130,145,'walker')||sticker(resident(name)),shop:(color,word,locked)=>raster(shopKeys[word],180,150,'',locked)||sticker(shop(color,word,locked)),decor:decorArt,decorRatio,bag:word=>sticker(bag(word))};
+window.StreetArt={item:(word)=>raster('item:'+word,120,100)||(A[word]?sticker(svg(A[word])):null),has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>raster(animalKinds[name],120,130)||sticker(animal(name)),resident:name=>raster(animalKinds[name],130,145,'walker')||sticker(resident(name)),shop:(color,word,locked)=>raster(shopKeys[word],180,150,'',locked)||sticker(shop(color,word,locked)),decor:decorArt,decorRatio,hasExtraDecor:id=>Object.hasOwn(extraDecor,id),bag:word=>sticker(bag(word))};
 })();

@@ -17,3 +17,12 @@
 .pm-facility .pm-water-fall{animation-duration:.75s}
 @keyframes pm-water{from{stroke-dashoffset:0}to{stroke-dashoffset:-68}}
 @media(prefers-reduced-motion:reduce){.pm-facility *{animation:none!important}}
+
+/* Independently moving hand-painted components. */
+.pm-facility .pm-wind-rotor{transform-box:view-box;transform-origin:0 0;animation:pm-windturn 8s linear infinite}
+@keyframes pm-windturn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pm-facility .pm-swing-seat{transform-box:view-box;transform-origin:0 0;animation:pm-swinging 2.5s ease-in-out infinite}
+@keyframes pm-swinging{0%,100%{transform:skewX(-5deg) scaleY(.80)}50%{transform:skewX(5deg) scaleY(1.02)}}
+.pm-facility .pm-splash{transform-box:view-box;transform-origin:0 0;animation:pm-splashing 1.3s ease-out var(--splash-delay) infinite}
+@keyframes pm-splashing{0%{transform:translateY(2px) scale(.5);opacity:0}25%{opacity:.9}80%{transform:translateY(-3px) scale(1.18);opacity:.45}100%{transform:translateY(-4px) scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pm-facility .pm-splash{opacity:.65}}
