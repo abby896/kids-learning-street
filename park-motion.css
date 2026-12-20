@@ -1,0 +1,19 @@
+/* Scalable park motion: only the moving components animate. */
+.pm-facility{display:block;overflow:hidden;isolation:isolate;pointer-events:none}
+.pm-facility .pm-orbit{transform-box:view-box;transform-origin:0 0;animation-name:pm-orbit,pm-rear;animation-duration:12s,12s;animation-timing-function:linear,linear;animation-delay:var(--orbit-delay),var(--orbit-delay);animation-iteration-count:infinite,infinite}
+.pm-facility .pm-orbit.pm-front{animation-name:pm-orbit,pm-front}
+@keyframes pm-orbit{0%{transform:translate(0px,-10px) scale(.67)}12.5%{transform:translate(41px,-7px) scale(.72)}25%{transform:translate(57px,0px) scale(.78)}37.5%{transform:translate(41px,8px) scale(.92)}50%{transform:translate(0px,12px) scale(.96)}62.5%{transform:translate(-41px,8px) scale(.92)}75%{transform:translate(-57px,0px) scale(.78)}87.5%{transform:translate(-41px,-7px) scale(.72)}100%{transform:translate(0px,-10px) scale(.67)}}
+@keyframes pm-rear{0%,23%,77%,100%{opacity:1}27%,73%{opacity:0}}
+@keyframes pm-front{0%,23%,77%,100%{opacity:0}27%,73%{opacity:1}}
+.pm-facility .pm-pony-bob{transform-box:view-box;transform-origin:0 0;animation:pm-bob 1.8s ease-in-out var(--bob-delay) infinite alternate}
+@keyframes pm-bob{0%{transform:translateY(-3.2px)}100%{transform:translateY(3.2px)}}
+.pm-facility .pm-bulb{animation:pm-lights 1.5s ease-in-out var(--bulb-delay) infinite alternate}
+@keyframes pm-lights{0%{fill:#f5db9e}100%{fill:#fff8d9}}
+.pm-facility .pm-drop{transform-box:view-box;transform-origin:0 0;animation:pm-droplet 1.9s linear var(--drop-delay) infinite}
+@keyframes pm-droplet{0%{opacity:0;transform:translate(0px,0px) scale(.5)}14%{opacity:.88;transform:translate(var(--drop-ax),var(--drop-ay)) scale(.92)}45%{opacity:1;transform:translate(var(--drop-bx),var(--drop-by)) scale(1)}88%{opacity:.7;transform:translate(var(--drop-cx),var(--drop-cy)) scale(.85)}100%{opacity:0;transform:translate(var(--drop-cx),var(--drop-cy)) scale(.35)}}
+.pm-facility .pm-ripple{transform-box:fill-box;transform-origin:center;animation:pm-ripples 2.7s ease-out var(--ripple-delay) infinite}
+@keyframes pm-ripples{0%{transform:scale(.22);opacity:0}18%{opacity:.9}100%{transform:scale(1.65);opacity:0}}
+.pm-facility .pm-water-flow{animation:pm-water 1s linear infinite}
+.pm-facility .pm-water-fall{animation-duration:.75s}
+@keyframes pm-water{from{stroke-dashoffset:0}to{stroke-dashoffset:-68}}
+@media(prefers-reduced-motion:reduce){.pm-facility *{animation:none!important}}

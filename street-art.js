@@ -158,5 +158,24 @@ const raster=(key,w,h,bodyClass='',locked=false)=>{
  const lock=locked?'<g transform="translate('+(w/2-18)+' '+(h/2-19)+')"><rect x="3" y="17" width="30" height="24" rx="6" fill="#8c7a66" stroke="#fff8e6" stroke-width="2"/><path d="M10 17V11Q10 0 18 0Q26 0 26 11V17" fill="none" stroke="#8c7a66" stroke-width="5"/><circle cx="18" cy="28" r="3" fill="#fff8e6"/></g>':'';
  return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g'+(bodyClass?' class="'+bodyClass+'"':'')+'>'+im+'</g>'+lock+'</svg>';
 };
-window.StreetArt={item:(word)=>raster('item:'+word,120,100)||(A[word]?sticker(svg(A[word])):null),has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>raster(animalKinds[name],120,130)||sticker(animal(name)),resident:name=>raster(animalKinds[name],130,145,'walker')||sticker(resident(name)),shop:(color,word,locked)=>raster(shopKeys[word],180,150,'',locked)||sticker(shop(color,word,locked)),decor:id=>raster('decor:'+id,120,100)||raster(id,120,100)|| (D[id]?sticker(svg(D[id])):''),bag:word=>sticker(bag(word))};
+/* Fit each original sticker to its actual WebP pixel aspect, not an arbitrary box. */
+const stickerSizeCache=new Map();
+function bitmapSize(key){
+ const b64=window.StickerAssets?.[key];if(typeof b64!=='string'||!b64.startsWith('UklGR'))return null;
+ if(stickerSizeCache.has(key))return stickerSizeCache.get(key);
+ try{const a=atob(b64.slice(0,64)),u=i=>a.charCodeAt(i),u16=i=>u(i)+(u(i+1)<<8),u24=i=>u16(i)+(u(i+2)<<16);let width=0,height=0;
+  const tag=a.slice(12,16);
+  if(tag==='VP8X'){width=u24(24)+1;height=u24(27)+1}
+  else if(tag==='VP8L'&&u(20)===47){const bits=(u(21)|(u(22)<<8)|(u(23)<<16)|(u(24)<<24))>>>0;width=1+(bits&0x3fff);height=1+((bits>>>14)&0x3fff)}
+  else if(tag==='VP8 '&&u(23)===157&&u(24)===1&&u(25)===42){width=u16(26)&0x3fff;height=u16(28)&0x3fff}
+  if(width>0&&height>0){const size=[width,height];stickerSizeCache.set(key,size);return size}
+ }catch(e){}return [120,100]
+}
+function decorBitmap(id){for(const key of ['decor:'+id,id]){const size=bitmapSize(key);if(size)return {key,size}}return null}
+function decorRatio(id){const vector=window.StreetParkMotion?.ratio(id);if(vector)return vector;const a=decorBitmap(id);return a?a.size[0]/a.size[1]:130/110}
+function decorArt(id){
+ const animated=window.StreetParkMotion?.decor(id);if(animated)return animated;const a=decorBitmap(id);
+ return (a?raster(a.key,...a.size):null)||(D[id]?sticker(svg(D[id])):'')
+}
+window.StreetArt={item:(word)=>raster('item:'+word,120,100)||(A[word]?sticker(svg(A[word])):null),has:word=>Object.hasOwn(A,word),count:Object.keys(A).length,animal:name=>raster(animalKinds[name],120,130)||sticker(animal(name)),resident:name=>raster(animalKinds[name],130,145,'walker')||sticker(resident(name)),shop:(color,word,locked)=>raster(shopKeys[word],180,150,'',locked)||sticker(shop(color,word,locked)),decor:decorArt,decorRatio,bag:word=>sticker(bag(word))};
 })();
