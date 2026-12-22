@@ -27,9 +27,9 @@ async function transaction(fn,apply){
  });
  if(result.ok)notify();return result;
 }
-function earn(source,mission=true,apply){if(source!=='zh'&&source!=='en')return Promise.reject(Error('不正確的學習來源'));return transaction(w=>{
+function earn(source,mission=true,apply){if(source!=='zh'&&source!=='en'&&source!=='manager')return Promise.reject(Error('不正確的學習來源'));return transaction(w=>{
  let bonus=0;if(mission){w.mission=(w.mission+1)%5;if(w.mission===0)bonus=10}
- const counter=source==='zh'?'zhCount':'enCount';w[counter]=sum(w[counter],1);w.balance=sum(w.balance,10+bonus);return {earned:10,bonus,total:10+bonus};
+ const earned=source==='manager'?30:10,counter=source==='en'?'enCount':'zhCount';w[counter]=sum(w[counter],1);w.balance=sum(w.balance,earned+bonus);return {earned,bonus,total:earned+bonus};
  },apply)}
 function spend(amount,apply,guard){if(!Number.isSafeInteger(amount)||amount<0)return Promise.reject(Error('不正確的金幣金額'));return transaction(w=>{if(w.balance<amount||(guard&&!guard()))return false;w.balance-=amount;return {spent:amount}},apply)}
 function resetTown(apply){return transaction(w=>{w.balance=0;w.zhCount=0;w.mission=0;return {}},apply)}
