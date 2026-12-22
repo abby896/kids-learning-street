@@ -27,11 +27,38 @@ async function transaction(fn,apply){
  });
  if(result.ok)notify();return result;
 }
-function earn(source,mission=true,apply){if(source!=='zh'&&source!=='en'&&source!=='manager'&&source!=='math')return Promise.reject(Error('不正確的學習來源'));return transaction(w=>{
- let bonus=0;if(mission){w.mission=(w.mission+1)%5;if(w.mission===0)bonus=10}
+const dayFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
+function daily(w=snapshot()){
+ const date=dayFormat.format(new Date()),old=w.daily?.date===date?w.daily:{};
+ const d={date,zh:n(old.zh),en:n(old.en),math:n(old.math),guests:[...(old.guests||[])],review:[...(old.review||[])]};
+ const tasks=[['注音商店交貨',d.zh,5],['英文訂單或英文練習',d.en,3],['收銀機結帳',d.math,3],['招待不同動物',d.guests.length,3],['答對不同的英文錯題',d.review.length,3]];
+ const done=tasks.filter(([,a,b])=>a>=b).length;
+ return {d,tasks,done,pending:n(w.boxes),opened:n(w.opened),stickers:[...(w.stickers||[])],last:w.lastGift}
+}
+function progress(w,source,detail){
+ const {d,done}=daily(w);
+ if(source==='zh')d.zh++;else if(source==='math')d.math++;else d.en++;
+ if(detail.guest&&!d.guests.includes(detail.guest))d.guests.push(detail.guest);
+ if(detail.review&&d.review.length<3&&!d.review.includes(detail.review))d.review.push(detail.review);
+ w.daily=d;
+ if(done<3&&daily(w).done>=3)w.boxes=sum(w.boxes,1)
+}
+function openGift(apply){return transaction(w=>{
+ if(!n(w.boxes))return false;
+ w.boxes--;w.opened=sum(w.opened,1);
+ const coins=[20,30,40][Math.floor(Math.random()*3)],stickers=[...(w.stickers||[])];
+ const ids=Array.from({length:7},(_,i)=>i).filter(i=>!stickers.includes(i));
+ const sticker=ids.length?ids[Math.floor(Math.random()*ids.length)]:null;
+ if(sticker!==null)stickers.push(sticker);
+ w.stickers=stickers;w.balance=sum(w.balance,coins);
+ const decor=w.opened%3===0?['rose','kite','birdhouse','bench','sunflower','lantern','duck'][Math.floor(Math.random()*7)]:null;
+ w.lastGift={coins,sticker,decor};return w.lastGift
+ },apply)}
+function earn(source,mission=true,apply,detail={}){if(source!=='zh'&&source!=='en'&&source!=='manager'&&source!=='math')return Promise.reject(Error('不正確的學習來源'));return transaction(w=>{
+ let bonus=0;if(mission){progress(w,source,detail);w.mission=(w.mission+1)%5;if(w.mission===0)bonus=10}
  const earned=source==='manager'?30:10,counter=source==='math'?'mathCount':source==='en'?'enCount':'zhCount';w[counter]=sum(w[counter],1);w.balance=sum(w.balance,earned+bonus);return {earned,bonus,total:earned+bonus};
  },apply)}
 function spend(amount,apply,guard){if(!Number.isSafeInteger(amount)||amount<0)return Promise.reject(Error('不正確的金幣金額'));return transaction(w=>{if(w.balance<amount||(guard&&!guard()))return false;w.balance-=amount;return {spent:amount}},apply)}
-function resetTown(apply){return transaction(w=>{w.balance=0;w.mathCount=0;w.zhCount=0;w.mission=0;return {}},apply)}
-window.StreetWallet=Object.freeze({key:KEY,snapshot,earn,spend,resetTown,isPersisted:()=>sane(readJSON(KEY)),subscribe(fn){window.addEventListener('street-wallet-change',fn);window.addEventListener('storage',e=>{if(e.key===KEY)fn(e)});return fn}});
+function resetTown(apply){return transaction(w=>{delete w.daily;delete w.opened;delete w.stickers;delete w.boxes;delete w.lastGift;w.balance=0;w.mathCount=0;w.zhCount=0;w.mission=0;return {}},apply)}
+window.StreetWallet=Object.freeze({key:KEY,snapshot,earn,daily,openGift,spend,resetTown,isPersisted:()=>sane(readJSON(KEY)),subscribe(fn){window.addEventListener('street-wallet-change',fn);window.addEventListener('storage',e=>{if(e.key===KEY)fn(e)});return fn}});
 })();
