@@ -78,6 +78,13 @@ body{background:radial-gradient(circle at 12% 3%,#fcf5e6 0,transparent 38%),line
 #managerBody #choices button.judge.yes{color:#296246;background:#e8f5dd;border-color:#89b285}
 #managerBody #choices button.judge.no{color:#9e4137;background:#ffebe2;border-color:#df9984}
 #choices .judge small{font-size:16px;color:inherit;font-weight:500}
+.upgradeFace{container-type:inline-size;cursor:default}
+.upgradeFace .shopPicture{display:flex;justify-content:center;width:100%;background:none;border:0;padding:0;box-shadow:none}
+.shopTitle{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;width:100%}
+.shopTitle button.streetUpgrade{background:linear-gradient(#fff3ac,#ffce52);color:#65400c;line-height:1.2;font-size:16px;font-weight:800;border:2px solid #c69135;border-radius:15px;padding:6px 9px;box-shadow:0 2px #b57b29;min-height:40px;white-space:nowrap}
+.townScene.editing .streetUpgrade{display:none}
+@container(max-width:205px){.townScene .upgradeFace .name,.shopTitle button.streetUpgrade{font-size:14px;padding:4px;min-height:36px}.shopTitle{gap:3px}}
+@container(max-width:143px){.shopTitle{flex-direction:column}}
 </style><link rel="stylesheet" href="park-motion.css?v=322"><style>
 @media(min-width:601px){.nav{grid-template-columns:repeat(6,minmax(0,1fr))}.nav button{padding-inline:3px}}
 #managerPage{text-align:center;background:linear-gradient(#fff5dd,#fbebdf);color:#65482f}
@@ -140,7 +147,7 @@ main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(12px,3.5vw,17px);
 <p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p></div></section>
 <section class="panel market" id="decorPage" hidden><h2>裝飾小舖</h2><p>70 種裝飾，可以重複購買同款物品。每一件都能獨立拖曳，打造自己的街景。</p><div id="decorCategories" class="decorCategories" aria-label="裝飾分類"></div><p id="decorCount" class="decorCount"></p><div class="marketGrid" id="marketGrid"></div><p class="toast" id="marketMessage" role="status"></p><p class="note">也可以存金幣開新店：玩具店 30 枚，文具店 50 枚。已開店鋪不會再次收費。</p></section><section class="panel album" id="albumPage" hidden><h2>我的商品圖鑑</h2><p>完成訂單，就能把商品收進圖鑑。點已收集的商品可以重聽語音。</p><p class="collectionSummary" id="albumCount"></p><div id="collection"></div><div id="miniStreet" hidden></div></section>
 <details class="panel extras parent"><summary>家長專區・統計與操作說明</summary><p id="count"></p><label><input type="checkbox" id="answerSound" checked> 店長手帳答題音效</label><fieldset><legend>店長手帳・AI 英文配音</legend><p>已內建 660 句訂單，連網即可播放。下方可選擇匯入備份，僅在這台裝置優先使用。</p><input style="max-width:100%" id="voiceImport" type="file" accept=".json,application/json"><p role="status" id="voiceStatus"></p><h3>各角色播放速度</h3><div id="roleBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 20px"></div><small>只調整播放，不重新生成。新版配音包會帶入六位角色的設定。</small><div id="samples"></div></fieldset><p>看圖片或聽客人點單，從貨架找出商品，依序拼出注音，再交貨。本版增加各類生活詞語，並替換重複性高的商品。預設使用隨店面升級增加的店長精選商品，也可在店內選擇「本次新增商品」集中練習。店長手帳每筆交貨賺 30 枚，注音商店與英文學習屋每題各賺 10 枚共用金幣，兩區合計每完成 5 筆學習任務額外獲得 10 枚（注音認識符號題仍有基本獎勵，不計入任務）。共用金幣可購買街景裝飾、開新店或擴建公園。舊版注音與英文餘額會一次合併；英文題庫與答題紀錄分開保留。無倒數、無扣分、無付費或隨機抽獎。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示完整注音（含聲調），並亮起下一個按鍵；一聲不用加符號，二、三、四聲及輕聲要輸入對應聲調。輕聲請先拼注音，再按輕聲鍵，例如「子」輸入「ㄗ˙」。進階模式保留自行拼音、不含聲調的練習；挑戰模式則自行輸入完整注音與聲調。認識模式則是點出相同的注音符號。</p><p>公園第一次擴建 250 枚遊戲金幣，第二次 500 枚，之後每次增加 250 枚；原有土地保留。動物會走向已布置的設施並做出簡單的休息、遊玩或欣賞動畫。</p><p>語音使用全字庫國語單音 MP3，整個詞由各音節依序播放，並非自然連讀的詞語錄音。符號模式及備用語音使用裝置朗讀。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><div class="helpAudio"><button class="btn speak" id="testVoice" type="button">測試 MP3（飯）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div><button id="reset" class="btn">重設商店街與共用金幣</button></details><details class="panel extras parent" id="artAudit"><summary>家長專用：檢查全部 202 張商品及裝飾插畫（3.22）</summary><p>展開即可直接核對所有題目和裝飾圖，不需要完成訂單，也不會改變遊戲紀錄。</p><p id="artAuditStatus" role="status">尚未檢查</p><div id="artAuditList"></div><button id="recheckArt" type="button" class="btn">重新檢查插畫</button></details>
-<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.42｜不需登入帳號遊玩</div>
+<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.43｜不需登入帳號遊玩</div>
 <noscript><p>此遊戲需要 JavaScript。請使用 Safari 或 Chrome 開啟網站。</p></noscript></main>
 <script src="shared-wallet.js?v=342"></script>
 <script src="audio/part1.js"></script>
@@ -250,7 +257,17 @@ function addStore(s,b,open){
  for(const [name,book] of [['注音商店',false],['店長手帳',true]]){
  const a=document.createElement('button');a.type='button';a.disabled=!open;a.textContent=name;a.setAttribute('aria-label',s.name+'・'+name);a.onclick=()=>visit(s,book);row.append(a)
  }
- card.append(b,row);$('shops').append(card)
+ const r=ledger(s),n=r.level-1;
+ if(open&&thresholds[n]&&r.sales>=thresholds[n]&&wallet.snapshot().balance>=fees[n]){
+ const face=document.createElement('div'),title=document.createElement('div'),name=document.createElement('button'),up=document.createElement('button'),small=b.querySelector('.small');
+ face.className=b.className+' upgradeFace';face.style.setProperty('--shop',s.color);
+ b.className='shopPicture';b.setAttribute('aria-label','進入'+s.name);b.querySelector('.name').remove();
+ title.className='shopTitle';name.type=up.type='button';name.className='name';name.textContent=s.name;name.onclick=()=>b.click();
+ up.className='streetUpgrade';up.textContent='↑ 可升級';up.setAttribute('aria-label',s.name+'可升級至 Lv.'+(r.level+1)+'，需要 '+fees[n]+' 枚金幣');
+ up.onclick=()=>{if(!decorEditing&&!economyBusy)promote(s,r.level,true)};
+ small.textContent='Lv.'+r.level+' · 已交貨 '+r.sales+' 筆';
+ title.append(name,up);face.append(b,title,small);card.append(face,row)
+ }else card.append(b,row);$('shops').append(card)
 }
 function manager(msg=''){
  const panel=$('managerBody');
@@ -277,7 +294,8 @@ function manager(msg=''){
  panel.lastElementChild.append(card)
  }
 }
-async function promote(s,level){
+async function promote(s,level,street=false){
+ const report=msg=>{if(street)$('streetMessage').textContent=msg;else manager(msg)};
  if(economyBusy)return;
  const n=level-1,id=extras[n];
  if(!confirm('花 '+fees[n]+' 枚共用金幣，把'+s.name+'升到 Lv.'+(level+1)+' 嗎？'))return;
@@ -287,8 +305,8 @@ async function promote(s,level){
  const r=ledger(s);if(r.edition===327)r.oldLevel??=r.level;r.level++;(data.business??={})[s.id]=r;
  let i=1;while(data.owned.includes(id+'~'+i))i++;data.owned.push(id+'~'+i);reconcilePositions()
  }),()=>{reloadTownData();const r=ledger(s);return openShop(s)&&r.level===level&&r.sales>=thresholds[n]});
- updateMeta();manager(res.ok?s.name+' 升級成功！可以接更多種類的訂單囉！':'金幣或店面進度有變動，請再確認。')
- }catch{manager('升級未儲存，請確認瀏覽器儲存空間。')}finally{economyBusy=false}
+ updateMeta();report(res.ok?s.name+' 升級成功！可以接更多種類的訂單囉！':'金幣或店面進度有變動，請再確認。')
+ }catch{report('升級未儲存，請確認瀏覽器儲存空間。')}finally{economyBusy=false}
 }
 function hushShop(){if(shopAudio){shopAudio.onerror=null;shopAudio.pause();shopAudio=null}stopRecording()}
 window.duoBank={Brian:{},Lauren:{}};
