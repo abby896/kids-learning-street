@@ -137,7 +137,7 @@ main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(12px,3.5vw,17px);
 <p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p></div></section>
 <section class="panel market" id="decorPage" hidden><h2>裝飾小舖</h2><p>70 種裝飾，可以重複購買同款物品。每一件都能獨立拖曳，打造自己的街景。</p><div id="decorCategories" class="decorCategories" aria-label="裝飾分類"></div><p id="decorCount" class="decorCount"></p><div class="marketGrid" id="marketGrid"></div><p class="toast" id="marketMessage" role="status"></p><p class="note">也可以存金幣開新店：玩具店 30 枚，文具店 50 枚。已開店鋪不會再次收費。</p></section><section class="panel album" id="albumPage" hidden><h2>我的商品圖鑑</h2><p>完成訂單，就能把商品收進圖鑑。點已收集的商品可以重聽語音。</p><p class="collectionSummary" id="albumCount"></p><div id="collection"></div><div id="miniStreet" hidden></div></section>
 <details class="panel extras parent"><summary>家長專區・統計與操作說明</summary><p id="count"></p><fieldset><legend>店長手帳・AI 英文配音</legend><p>已內建 660 句訂單，連網即可播放。下方可選擇匯入備份，僅在這台裝置優先使用。</p><input style="max-width:100%" id="voiceImport" type="file" accept=".json,application/json"><p role="status" id="voiceStatus"></p><h3>各角色播放速度</h3><div id="roleBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 20px"></div><small>只調整播放，不重新生成。新版配音包會帶入六位角色的設定。</small><div id="samples"></div></fieldset><p>看圖片或聽客人點單，從貨架找出商品，依序拼出注音，再交貨。本版增加各類生活詞語，並替換重複性高的商品。預設使用隨店面升級增加的店長精選商品，也可在店內選擇「本次新增商品」集中練習。注音訂單及英文答對題目各賺 10 枚共用金幣，兩區合計每完成 5 筆學習任務額外獲得 10 枚（注音認識符號題仍有基本獎勵，不計入任務）。共用金幣可購買街景裝飾、開新店或擴建公園。舊版注音與英文餘額會一次合併；英文題庫與答題紀錄分開保留。無倒數、無扣分、無付費或隨機抽獎。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示完整注音（含聲調），並亮起下一個按鍵；一聲不用加符號，二、三、四聲及輕聲要輸入對應聲調。輕聲請先拼注音，再按輕聲鍵，例如「子」輸入「ㄗ˙」。進階模式保留自行拼音、不含聲調的練習；挑戰模式則自行輸入完整注音與聲調。認識模式則是點出相同的注音符號。</p><p>公園第一次擴建 250 枚遊戲金幣，第二次 500 枚，之後每次增加 250 枚；原有土地保留。動物會走向已布置的設施並做出簡單的休息、遊玩或欣賞動畫。</p><p>語音使用全字庫國語單音 MP3，整個詞由各音節依序播放，並非自然連讀的詞語錄音。符號模式及備用語音使用裝置朗讀。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><div class="helpAudio"><button class="btn speak" id="testVoice" type="button">測試 MP3（飯）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div><button id="reset" class="btn">重設商店街與共用金幣</button></details><details class="panel extras parent" id="artAudit"><summary>家長專用：檢查全部 202 張商品及裝飾插畫（3.22）</summary><p>展開即可直接核對所有題目和裝飾圖，不需要完成訂單，也不會改變遊戲紀錄。</p><p id="artAuditStatus" role="status">尚未檢查</p><div id="artAuditList"></div><button id="recheckArt" type="button" class="btn">重新檢查插畫</button></details>
-<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.36｜不需登入帳號遊玩</div>
+<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.37｜不需登入帳號遊玩</div>
 <noscript><p>此遊戲需要 JavaScript。請使用 Safari 或 Chrome 開啟網站。</p></noscript></main>
 <script src="shared-wallet.js?v=1"></script>
 <script src="audio/part1.js"></script>
@@ -226,14 +226,14 @@ function ledger(s){
 }
 function recordSale(s,order){
  const rec=ledger(s);rec.sales++;
- if(order){rec.edition=327;rec.queue=order.queue;rec.last=order.idx;(rec.dialogue??={})[order.item.w]=(order.variant+1)%5}
+ if(order){rec.edition=337;rec.served=order.served;rec.recent=order.recent;rec.last=order.idx;rec.lastRole=order.person;rec.lastForm=order.variant;rec.turn=order.turn;delete rec.queue;delete rec.oldLevel;(rec.dialogue??={})[order.item.w]=(order.variant+1)%5}
  (data.business??={})[s.id]=rec
 }
 function facade(s){
  return extras.slice(0,ledger(s).level-1).map((id,k)=>'<span aria-hidden="true" class="trim t'+k+'">'+StreetArt.decor(id)+'</span>').join('')
 }
 let bookShop=null,menuTag='';
-function stock(s,lv=ledger(s).level){return requests[s.id].slice(0,[0,8,12,16,19,99][lv])}
+function stock(s,lv=ledger(s).level){return requests[s.id].slice(0,[0,15,17,19,20,99][lv])}
 function tally(s){const r=ledger(s),n=r.level-1,goal=thresholds[n];return 'Lv.'+r.level+' · '+(!goal?'已完成 '+r.sales+' 筆 · 滿級':r.sales<goal?r.sales+' / '+goal+' 筆':'已完成 '+r.sales+' 筆 · '+(wallet.snapshot().balance>=fees[n]?'可升級':'交貨達標'))}
 function visit(s,book){
  if(decorEditing||economyBusy)return;
@@ -281,7 +281,7 @@ async function promote(s,level){
  economyBusy=true;
  try{
  const res=await wallet.spend(fees[n],()=>commitTown(()=>{
- const r=ledger(s);r.level++;r.queue=[];(data.business??={})[s.id]=r;
+ const r=ledger(s);if(r.edition===327)r.oldLevel??=r.level;r.level++;(data.business??={})[s.id]=r;
  let i=1;while(data.owned.includes(id+'~'+i))i++;data.owned.push(id+'~'+i);reconcilePositions()
  }),()=>{reloadTownData();const r=ledger(s);return openShop(s)&&r.level===level&&r.sales>=thresholds[n]});
  updateMeta();manager(res.ok?s.name+' 升級成功！可以接更多種類的訂單囉！':'金幣或店面進度有變動，請再確認。')
@@ -414,18 +414,41 @@ async function attachSentence(order){
  const note=document.createElement('small');note.textContent=customers[clip.role][1]+' 配音 · AI';slot.append(note)
  }catch{if(job===order&&slot===$('sentenceSlot')){const retry=document.createElement('button');retry.textContent='重新載入配音';retry.onclick=()=>attachSentence(order);slot.replaceChildren(retry)}}
 }
+const shopRiddles={
+玉米:'一粒粒金黃的小牙齒，整齊排在一根棒子上。',包子:'白白的蒸麵皮裡，藏著香噴噴的肉餡。',薯條:'馬鈴薯切成細長條，炸得金黃酥脆。',豆漿:'黃豆磨成的飲料，早餐常配油條。',飯糰:'米飯把餡料緊緊包起來，可以拿在手上吃。',
+楊桃:'把我橫著切，就會看到一顆星星。',西瓜:'綠色條紋外衣，切開常有紅肉和黑籽。',草莓:'紅紅的小果子，種子都在外面，頭頂綠帽子。',香蕉:'我彎得像月亮，剝開黃外套才能吃。',葡萄:'藤上長出一串串紫色或綠色的小圓球。',檸檬:'黃皮酸果，切片泡水，酸得讓人瞇眼睛。',
+牛奶:'從乳牛身上擠出來的白色飲料。',珍珠奶茶:'茶裡有奶，還有一顆顆可以嚼的黑珍珠。',冰水:'透明的水裡浮著冰塊。',蜂蜜水:'蜜蜂採來的蜜，加水調成甜甜的飲料。',可可:'巧克力的原料磨成粉，沖成香濃的飲料。',
+爆米花:'玉米粒受熱，啪一聲變成小白花。',甜甜圈:'像個甜甜的輪子，中間有個洞。',冰淇淋:'牛奶做的冰涼甜點，常裝在脆皮甜筒裡。',布丁:'身體嫩嫩會搖晃，頭上淋著焦糖。',車輪餅:'兩片圓餅皮合起來，常常包紅豆餡。',
+風箏:'牽著一條長線，讓風吹我上天空。',火車:'一節接一節，沿著鐵軌跑。',拼圖:'把一小片一小片接好，就會看到完整的畫。',跳繩:'兩手各握一端，甩過頭頂，再用雙腳跳過去。',氣球:'吹一口氣就變大，用針一碰就爆開。',
+剪刀:'兩個指孔，兩片刀刃，喀嚓一下剪開紙。',信封:'把信放進我肚子，貼上郵票就能寄。',尺:'身上有刻度，可以量長度、畫直線。',橡皮擦:'鉛筆寫錯字，讓我來擦掉。',放大鏡:'隔著圓圓的鏡片看，小字就變大了。'};
+function nextTicket(s,r){
+ const pool=stock(s),ids=pool.map((_,i)=>i);
+ const recent=r.recent||[r.last];
+ let served=r.edition===337?[...r.served]:r.edition===327?ids.filter(i=>i<[0,8,12,16,19,99][r.oldLevel||r.level]&&!r.queue.includes(i)&&r.queue.length):[];
+ let left=ids.filter(i=>!served.includes(i));if(!left.length){served=[];left=ids}
+ const turn=(r.turn||0)+1;
+ const choices=shuffle(left).map(idx=>{
+ const [,,,word,others]=pool[idx],variant=r.dialogue?.[word]??((idx+1)%5),[w,line,help]=orderLines(s,idx)[variant],person=customers[streetTracks.get(line).role][1];
+ const score=(recent.includes(idx)?100:0)+(variant===r.lastForm?6:0)+(person===r.lastRole?3:0)+(turn%4===3&&!shopRiddles[word]?2:0);
+ return {idx,word,others,variant,w,line,help,person,score}
+ }).sort((a,b)=>a.score-b.score);
+ const ticket=choices[0],idx=ticket.idx;
+ return {...ticket,turn,served:[...served,idx],recent:[idx,...recent].slice(0,6)}
+}
 function beginOrder(s){
  if(economyBusy)return;reloadTownData();if(!openShop(s))return manager();
- const r=ledger(s),pool=stock(s),q=r.edition===327&&r.queue.length?r.queue.slice():shuffle(pool.map((_,i)=>i));
- if(q.length>1&&q[0]===r.last)q.push(q.shift());
- const idx=q.shift(),[,,,word,others]=pool[idx],variant=r.dialogue?.[word]??((idx+1)%5),[w,line,help]=orderLines(s,idx)[variant],find=x=>s.items.find(i=>i.w===x);
- job={s,idx,variant,queue:q,w,line,help,item:find(word),person:customers[streetTracks.get(line).role][1],part:-1,sales:r.sales,options:shuffle([word,...shuffle(others).slice(0,r.level>2?3:2)]).map(find)};
+ const r=ledger(s),ticket=nextTicket(s,r),{word,others,turn}=ticket,find=x=>s.items.find(i=>i.w===x);
+ const options=shuffle([word,...shuffle(others).slice(0,r.level>2?3:2)]).map(find);
+ const check=turn%4===2||(!shopRiddles[word]&&turn%4===3);
+ job={s,...ticket,item:find(word),part:-1,sales:r.sales,options,
+ riddle:turn%4===3?shopRiddles[word]:null,
+ check:check?(Math.random()<.5?find(word):options.find(i=>i.w!==word)):null};
  drawOrder();window.scrollTo(0,0)
 }
 function drawOrder(){
  hushShop();
  const {s,w,line,help,item,part,person,options}=job,pick=part<0,ready=part===item.z.length;
- $('managerBody').innerHTML='<article class="letter"><div class="face">'+StreetArt.animal(person)+'</div><b>'+s.name+' ・ '+person+'的訂單</b><h2 lang="en">'+recordedWords(line)+'</h2><div id="sentenceSlot"></div><label style="display:inline-flex;align-items:center;gap:5px;margin:6px;font-size:15px">單字發音<select id="duoTeacher" style="font:inherit;padding:6px;background:#fff8e6;border:1px solid #d6b790;border-radius:10px;color:#674932"><option value="Brian">AI 男聲 Brian</option><option value="Lauren">AI 女聲 Lauren</option><option value="original">原錄音</option></select></label><button id="listenWord">🔊 聽單字 '+w+'</button> <button id="clue">中文提示</button><small style="display:block;margin-top:8px">點有底線的字，聽單字發音</small><p id="meaning" hidden>'+help+'</p><h3>'+(pick?'① 客人要什麼？選一張圖':ready?'③ 包裝好囉！':'② 幫商品貼上注音標籤')+'</h3><div id="labelWord"></div><div id="choices"></div><p id="bizNote" role="status"></p><button id="bizBack">回店長手帳</button></article>';
+ $('managerBody').innerHTML='<article class="letter"><div class="face">'+StreetArt.animal(person)+'</div><b>'+s.name+' ・ '+person+'的訂單</b><h2 lang="en">'+recordedWords(line)+'</h2><div id="sentenceSlot"></div><label style="display:inline-flex;align-items:center;gap:5px;margin:6px;font-size:15px">單字發音<select id="duoTeacher" style="font:inherit;padding:6px;background:#fff8e6;border:1px solid #d6b790;border-radius:10px;color:#674932"><option value="Brian">AI 男聲 Brian</option><option value="Lauren">AI 女聲 Lauren</option><option value="original">原錄音</option></select></label><button id="listenWord">🔊 聽單字 '+w+'</button> <button id="clue">中文提示</button><small style="display:block;margin-top:8px">點有底線的字，聽單字發音</small><p id="meaning" hidden>'+help+'</p><h3>'+(pick?(job.check?'① 幫忙驗貨，袋子裡放對了嗎？':job.riddle?'① 猜猜我是誰？':'① 客人要什麼？選一張圖'):ready?'③ 包裝好囉！':'② 幫商品貼上注音標籤')+'</h3><div id="labelWord"></div><div id="choices"></div><p id="bizNote" role="status"></p><button id="bizBack">回店長手帳</button></article>';
  for(const btn of $('managerBody').querySelectorAll('.voiceLink'))btn.onclick=()=>playKeyword(btn.dataset.word);
 const duoPick=document.getElementById('duoTeacher');
  try{duoPick.value=localStorage.getItem('street-duo')==='Lauren'?'Lauren':localStorage.getItem('street-duo')==='original'?'original':'Brian'}catch{}
@@ -438,6 +461,18 @@ const duoPick=document.getElementById('duoTeacher');
  }
  function retry(b){b.disabled=true;$('bizNote').textContent=pick?'再看看訂單，也可以按中文提示。':'再試試看，注意聲調喔！'}
  if(pick){
+ const info=document.createElement('p');info.style.cssText='font-size:1.05rem;color:#476f58;font-weight:bold';
+ info.textContent='本輪第 '+job.served.length+' / '+stock(s).length+' 種';$('managerBody').querySelector('article').prepend(info);
+ if(job.riddle){const hint=document.createElement('p');hint.textContent=job.riddle;$('choices').before(hint)}
+ if(job.check){
+ const ok=job.check===item;
+ $('labelWord').innerHTML=visual(job.check);
+ for(const [answer,label] of [[true,'放對了'],[false,'要換貨']])choice(label,label,b=>{
+ if(answer!==ok){retry(b);return}
+ if(ok)job.part=0;else{job.options=options.filter(i=>i!==job.check);job.check=null}
+ drawOrder()
+ });return
+ }
  options.forEach(i=>choice(visual(i),i.w,b=>{if(i===item){job.part=0;drawOrder()}else retry(b)}));return
  }
  $('labelWord').innerHTML=visual(item)+[...item.w].map((x,i)=>'<span class="'+(part===i?'focusChar':'')+'">'+x+'<small>'+(part>i?item.z[i]:'？')+'</small></span>').join('');
