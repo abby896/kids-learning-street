@@ -85,7 +85,32 @@ body{background:radial-gradient(circle at 12% 3%,#fcf5e6 0,transparent 38%),line
 .townScene.editing .streetUpgrade{display:none}
 @container(max-width:205px){.townScene .upgradeFace .name,.shopTitle button.streetUpgrade{font-size:14px;padding:4px;min-height:36px}.shopTitle{gap:3px}}
 @container(max-width:175px){.shopTitle{flex-direction:column}}
-</style><link rel="stylesheet" href="park-motion.css?v=322"><style>
+main>.nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:440px){main>.nav button{font-size:clamp(11px,3.3vw,14px);line-height:1.25}}
+.cashWrap{max-width:590px;margin:auto;padding:12px;text-align:center;color:#694934}
+.cashTools,.cashLine,#cashKeys,.cashGoods,.cashGuest,#cashTray{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.cashWrap button,.cashTools select{font:inherit;font-weight:700;color:#684928;background:#fff3d9;border:2px solid #dec39c;border-radius:14px;padding:7px 10px;min-height:44px}
+.cashTools select{font-size:16px;padding:5px;max-width:100%}
+.cashGuest{font-weight:bold;margin:9px 0;font-size:clamp(16px,4vw,21px)}
+.cashGuest>div{width:62px;height:68px}.cashGuest img,.cashGuest svg,.cashGoods img,.cashGoods svg{width:100%;height:100%;object-fit:contain}
+.cashGoods>div{background:#fffdf5;border:2px dashed #e4cda6;border-radius:20px;padding:7px;width:40%;max-width:174px}
+.cashGoods .cashArt{height:clamp(68px,12vh,106px)}
+.cashGoods b{display:block;font-size:19px;color:#964e35}
+#cashBill h3{margin:10px 0;color:#45634d;font-size:21px}
+.cashDesk{background:#f6e1bc;border:2px solid #d6b68d;border-radius:22px;padding:10px;box-shadow:0 4px #d2ae80;margin:8px 0 12px}
+#cashAmount{margin-right:auto;font-size:20px;color:#305941}
+#cashTray{min-height:52px;padding:6px;gap:3px;margin:8px 0;background:#fffaf0;border-radius:14px;box-shadow:inset 0 2px 4px #b6936260}
+.cashWrap .money{display:inline-grid;place-items:center;border-radius:50%;width:60px;height:60px;padding:0;border:3px double #aa7040;background:linear-gradient(135deg,#fff1d4,#e6a77a);font-size:24px;color:#69431f;box-shadow:0 3px #b78f63;font-weight:800}
+.cashWrap .m5{background:linear-gradient(135deg,#fff,#b6c7c9);border-color:#798683;color:#48585b}
+.cashWrap .m10{background:linear-gradient(135deg,#fffbc8,#f8c249);border-color:#bf8829}
+#cashTray .money{width:31px;height:31px;font-size:15px;box-shadow:none}
+#cashKeys{gap:22px;margin:12px 0 16px}
+#cashOK{color:white;background:#537b62;border-color:#42674f;font-size:20px;min-width:48%}
+.cashWrap button:disabled{opacity:.52}.cashWrap button:active{transform:translateY(2px)}
+#cashNote{margin:8px 0 0;font-weight:bold}#cashHint{margin-top:10px;background:#fff8df;padding:8px;border-radius:12px;font-size:18px}
+#cashHint i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#608769;margin:2px}#cashHint i:nth-child(5n){margin-right:9px}#cashHint i.used{background:#dda173}#cashHint i.left{background:transparent;border:2px solid #6b8768}
+#cashStars{font-size:14px;color:#775526}
+@media(max-width:420px){.cashWrap{padding:8px}.cashTools{gap:4px}.cashTools select{font-size:14px;padding:3px}.cashLine{gap:4px}.cashLine button{font-size:14px;padding:5px}#cashAmount{font-size:17px}}</style><link rel="stylesheet" href="park-motion.css?v=322"><style>
 @media(min-width:601px){.nav{grid-template-columns:repeat(6,minmax(0,1fr))}.nav button{padding-inline:3px}}
 #managerPage{text-align:center;background:linear-gradient(#fff5dd,#fbebdf);color:#65482f}
 #managerBody{padding:0 14px 18px}#managerBody p{line-height:1.6;margin:12px 0}
@@ -123,8 +148,8 @@ body{background:radial-gradient(circle at 12% 3%,#fcf5e6 0,transparent 38%),line
 main>.top{flex-wrap:nowrap;padding:0 2px 8px;align-items:center}main>.top h1{font-size:clamp(21px,5vw,30px)}
 #coins{display:flex;align-items:center;gap:6px;font-size:18px;padding:5px 12px;border-radius:30px;background:#fff6d8}
 #coins:before{content:'★';display:grid;place-items:center;color:#ad681f;background:#ffda72;border:2px solid #d99838;border-radius:50%;width:22px;height:22px;font-size:14px}
-main>.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
-main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(12px,3.5vw,17px);letter-spacing:0}
+main>.nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:8px}
+main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(11px,3.2vw,17px);letter-spacing:0}
 #storeHead{text-align:center;background:#fff8e8;border:2px solid #dec9a6;border-radius:18px;padding:8px;margin-bottom:7px}
 #storeHead h2{margin:0 0 6px;font-size:clamp(15px,4vw,20px);color:#43694f}
 #storeHead .localTabs{grid-template-columns:1fr 1fr;margin:0 auto;max-width:530px}
@@ -137,7 +162,17 @@ main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(12px,3.5vw,17px);
 #managerBody .letter{margin-top:10px}#managerBody .oneStore h3,#managerBody>p:empty{display:none}#managerBody .oneStore{margin-top:12px}
 </style><style>#managerBody .letter h2 button.voiceLink{font:inherit;display:inline;color:#98472e;background:none;box-shadow:none;min-height:0;margin:0;padding:0;border:0;text-decoration:underline;text-underline-offset:4px;line-height:1.5}</style></head><body><main>
 <div class="top"><div class="title"><h1>小小商店街</h1></div><span class="pill" id="coins" aria-live="polite">0</span></div>
-<nav class="nav" aria-label="遊戲選單"><button id="navTown" type="button">商店街</button><button id="navEnglish" type="button">英文學習屋</button><button id="navDecor" type="button" class="coinTab">裝飾小舖</button><button id="navAlbum" type="button">商品圖鑑</button></nav><section id="storeHead" hidden><h2 id="roomName"></h2><div class="nav localTabs" aria-label="店內玩法"><button id="navShop">注音商店</button><button id="navManager">店長手帳</button></div><div class="stars"><span id="missionCount"></span><span>集滿 5 星 ＋10 金幣</span></div></section><section class="panel" id="managerPage" hidden><div id="managerBody"></div></section><section class="panel" id="worldPanel"><div class="awning" id="shopAwning" hidden></div><div class="street" id="townPage"><div class="decorToolbar"><button id="editTown" class="btn" type="button" aria-pressed="false">布置商店街</button><span id="plotHelp" role="status">買好的裝飾會出現在街上，點「布置商店街」就能移動。</span><button id="finishDecor" class="btn" type="button" hidden>完成布置</button></div><div class="landToolbar"><div class="landGoal"><span id="landCount">公園空地 1 區</span><strong id="landProgressText"></strong><div class="landProgress" role="progressbar" id="landProgress" aria-label="擴建金幣進度" aria-valuemin="0" aria-valuemax="250"><span id="landFill"></span></div></div><button id="expandLand" type="button" class="btn">擴建空地｜250 枚</button><small id="landHint">使用遊戲金幣擴建，不需真實金錢。</small></div><div class="townScene" id="townScene"><div class="townCore" id="townCore"><div class="townPaths" aria-hidden="true"></div><div id="shops" class="shops"></div></div><div class="parkLand" id="parkLand"><div class="parkSign"><strong>小小公園</strong><span>布置設施後，動物居民會來玩！</span></div><div class="parkPondArt" aria-hidden="true"></div></div><div id="streetDecor" class="streetDecor" aria-label="自由布置商店街"></div><div id="townAnimals" class="townAnimals" aria-label="散步和使用設施的動物居民"></div></div><p id="animalGreeting" class="toast" role="status"></p><p id="streetMessage" class="toast" role="status"></p></div><div class="room" id="shopPage" hidden>
+<nav class="nav" aria-label="遊戲選單"><button id="navTown" type="button">商店街</button><button id="navEnglish" type="button">英文學習屋</button><button id="navCash" type="button">收銀機</button><button id="navDecor" type="button" class="coinTab">裝飾小舖</button><button id="navAlbum" type="button">商品圖鑑</button></nav><section id="cashPage" class="panel" hidden>
+<div class="awning"></div><div class="sign">小小收銀機</div>
+<div class="cashWrap">
+<div class="cashTools"><select id="cashStore" aria-label="選擇店家"></select><select id="cashMode" aria-label="練習方式"><option value="pay">付錢</option><option value="add">算總價</option><option value="change">找零</option><option value="pair">兩件找零</option></select><select id="cashLimit" aria-label="數字範圍"><option value="10">10 以內</option><option value="20">20 以內</option></select></div>
+<div id="cashBill"></div>
+<div class="cashDesk">
+<div class="cashLine"><strong id="cashAmount"></strong><button id="cashUndo">退一枚</button><button id="cashClear">清空</button></div>
+<div id="cashTray"></div><div id="cashKeys"></div>
+<div class="cashLine"><button id="cashHelp">看提示</button><button id="cashOK">確認</button></div>
+<div id="cashHint" hidden></div><p id="cashNote" role="status"></p>
+</div><small id="cashStars"></small></div></section><section id="storeHead" hidden><h2 id="roomName"></h2><div class="nav localTabs" aria-label="店內玩法"><button id="navShop">注音商店</button><button id="navManager">店長手帳</button></div><div class="stars"><span id="missionCount"></span><span>集滿 5 星 ＋10 金幣</span></div></section><section class="panel" id="managerPage" hidden><div id="managerBody"></div></section><section class="panel" id="worldPanel"><div class="awning" id="shopAwning" hidden></div><div class="street" id="townPage"><div class="decorToolbar"><button id="editTown" class="btn" type="button" aria-pressed="false">布置商店街</button><span id="plotHelp" role="status">買好的裝飾會出現在街上，點「布置商店街」就能移動。</span><button id="finishDecor" class="btn" type="button" hidden>完成布置</button></div><div class="landToolbar"><div class="landGoal"><span id="landCount">公園空地 1 區</span><strong id="landProgressText"></strong><div class="landProgress" role="progressbar" id="landProgress" aria-label="擴建金幣進度" aria-valuemin="0" aria-valuemax="250"><span id="landFill"></span></div></div><button id="expandLand" type="button" class="btn">擴建空地｜250 枚</button><small id="landHint">使用遊戲金幣擴建，不需真實金錢。</small></div><div class="townScene" id="townScene"><div class="townCore" id="townCore"><div class="townPaths" aria-hidden="true"></div><div id="shops" class="shops"></div></div><div class="parkLand" id="parkLand"><div class="parkSign"><strong>小小公園</strong><span>布置設施後，動物居民會來玩！</span></div><div class="parkPondArt" aria-hidden="true"></div></div><div id="streetDecor" class="streetDecor" aria-label="自由布置商店街"></div><div id="townAnimals" class="townAnimals" aria-label="散步和使用設施的動物居民"></div></div><p id="animalGreeting" class="toast" role="status"></p><p id="streetMessage" class="toast" role="status"></p></div><div class="room" id="shopPage" hidden>
 <div class="controls"><details id="playSettings"><summary>⚙ 練習設定</summary><div class="leftcontrols"><select id="mode" class="select" aria-label="選擇難度"><option value="guided">入門｜跟著提示拼音＋聲調</option><option value="normal">進階｜自己拼音（不含聲調）</option><option value="full">挑戰｜拼音加聲調</option><option value="symbols">認識｜37 個注音符號</option></select><select id="wordScope" class="select" aria-label="選擇商品範圍"><option value="level">店長精選（隨升級增加）</option><option value="all">全部商品（新商品優先）</option><option value="new">本次新增商品</option></select><label class="toggle"><input type="checkbox" id="hideWords"> 隱藏國字（聽音練習）</label></div></details><span class="label" id="roundLabel">題目 1 / 5</span></div>
 <div class="progress" id="progress"></div>
 <div class="game">
@@ -146,10 +181,10 @@ main>.nav button{padding:4px 0;min-height:44px;font-size:clamp(12px,3.5vw,17px);
 </div>
 <p id="audioStatus" class="status" aria-live="polite">點圖片或喇叭，就可以聽題目。</p></div></section>
 <section class="panel market" id="decorPage" hidden><h2>裝飾小舖</h2><p>71 種裝飾，可以重複購買同款物品。每一件都能獨立拖曳，打造自己的街景。</p><div id="decorCategories" class="decorCategories" aria-label="裝飾分類"></div><p id="decorCount" class="decorCount"></p><div class="marketGrid" id="marketGrid"></div><p class="toast" id="marketMessage" role="status"></p><p class="note">也可以存金幣開新店：玩具店 30 枚，文具店 50 枚。已開店鋪不會再次收費。</p></section><section class="panel album" id="albumPage" hidden><h2>我的商品圖鑑</h2><p>完成訂單，就能把商品收進圖鑑。點已收集的商品可以重聽語音。</p><p class="collectionSummary" id="albumCount"></p><div id="collection"></div><div id="miniStreet" hidden></div></section>
-<details class="panel extras parent"><summary>家長專區・統計與操作說明</summary><p id="count"></p><label><input type="checkbox" id="answerSound" checked> 店長手帳答題音效</label><fieldset><legend>店長手帳・AI 英文配音</legend><p>已內建 660 句訂單，連網即可播放。下方可選擇匯入備份，僅在這台裝置優先使用。</p><input style="max-width:100%" id="voiceImport" type="file" accept=".json,application/json"><p role="status" id="voiceStatus"></p><h3>各角色播放速度</h3><div id="roleBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 20px"></div><small>只調整播放，不重新生成。新版配音包會帶入六位角色的設定。</small><div id="samples"></div></fieldset><p>看圖片或聽客人點單，從貨架找出商品，依序拼出注音，再交貨。本版增加各類生活詞語，並替換重複性高的商品。預設使用隨店面升級增加的店長精選商品，也可在店內選擇「本次新增商品」集中練習。店長手帳每筆交貨賺 30 枚，注音商店與英文學習屋每題各賺 10 枚共用金幣，兩區合計每完成 5 筆學習任務額外獲得 10 枚（注音認識符號題仍有基本獎勵，不計入任務）。共用金幣可購買街景裝飾、開新店或擴建公園。舊版注音與英文餘額會一次合併；英文題庫與答題紀錄分開保留。無倒數、無扣分、無付費或隨機抽獎。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示完整注音（含聲調），並亮起下一個按鍵；一聲不用加符號，二、三、四聲及輕聲要輸入對應聲調。輕聲請先拼注音，再按輕聲鍵，例如「子」輸入「ㄗ˙」。進階模式保留自行拼音、不含聲調的練習；挑戰模式則自行輸入完整注音與聲調。認識模式則是點出相同的注音符號。</p><p>公園第一次擴建 250 枚遊戲金幣，第二次 500 枚，之後每次增加 250 枚；原有土地保留。動物會走向已布置的設施並做出簡單的休息、遊玩或欣賞動畫。</p><p>語音使用全字庫國語單音 MP3，整個詞由各音節依序播放，並非自然連讀的詞語錄音。符號模式及備用語音使用裝置朗讀。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><div class="helpAudio"><button class="btn speak" id="testVoice" type="button">測試 MP3（飯）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div><button id="reset" class="btn">重設商店街與共用金幣</button></details><details class="panel extras parent" id="artAudit"><summary>家長專用：檢查全部 202 張商品及裝飾插畫（3.22）</summary><p>展開即可直接核對所有題目和裝飾圖，不需要完成訂單，也不會改變遊戲紀錄。</p><p id="artAuditStatus" role="status">尚未檢查</p><div id="artAuditList"></div><button id="recheckArt" type="button" class="btn">重新檢查插畫</button></details>
-<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.45｜不需登入帳號遊玩</div>
+<details class="panel extras parent"><summary>家長專區・統計與操作說明</summary><p id="count"></p><label><input type="checkbox" id="answerSound" checked> 店長手帳答題音效</label><fieldset><legend>店長手帳・AI 英文配音</legend><p>已內建 660 句訂單，連網即可播放。下方可選擇匯入備份，僅在這台裝置優先使用。</p><input style="max-width:100%" id="voiceImport" type="file" accept=".json,application/json"><p role="status" id="voiceStatus"></p><h3>各角色播放速度</h3><div id="roleBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 20px"></div><small>只調整播放，不重新生成。新版配音包會帶入六位角色的設定。</small><div id="samples"></div></fieldset><p>看圖片或聽客人點單，從貨架找出商品，依序拼出注音，再交貨。本版增加各類生活詞語，並替換重複性高的商品。預設使用隨店面升級增加的店長精選商品，也可在店內選擇「本次新增商品」集中練習。店長手帳每筆交貨賺 30 枚，注音商店與英文學習屋每題各賺 10 枚共用金幣，數學收銀機每題 10 枚，三種練習合計每完成 5 筆學習任務額外獲得 10 枚（注音認識符號題仍有基本獎勵，不計入任務）。共用金幣可購買街景裝飾、開新店或擴建公園。舊版注音與英文餘額會一次合併；英文題庫與答題紀錄分開保留。無倒數、無扣分、無付費或隨機抽獎。若孩子還不會認國字，可勾選「隱藏國字」，只靠圖片與語音練習。</p><p>入門模式會用淡色顯示完整注音（含聲調），並亮起下一個按鍵；一聲不用加符號，二、三、四聲及輕聲要輸入對應聲調。輕聲請先拼注音，再按輕聲鍵，例如「子」輸入「ㄗ˙」。進階模式保留自行拼音、不含聲調的練習；挑戰模式則自行輸入完整注音與聲調。認識模式則是點出相同的注音符號。</p><p>公園第一次擴建 250 枚遊戲金幣，第二次 500 枚，之後每次增加 250 枚；原有土地保留。動物會走向已布置的設施並做出簡單的休息、遊玩或欣賞動畫。</p><p>語音使用全字庫國語單音 MP3，整個詞由各音節依序播放，並非自然連讀的詞語錄音。符號模式及備用語音使用裝置朗讀。進度與金幣儲存在本機瀏覽器，不會上傳遊戲紀錄。</p><div class="helpAudio"><button class="btn speak" id="testVoice" type="button">測試 MP3（飯）</button> <button class="btn" id="fallbackVoice" type="button">備用系統語音</button></div><button id="reset" class="btn">重設商店街與共用金幣</button></details><details class="panel extras parent" id="artAudit"><summary>家長專用：檢查全部 202 張商品及裝飾插畫（3.22）</summary><p>展開即可直接核對所有題目和裝飾圖，不需要完成訂單，也不會改變遊戲紀錄。</p><p id="artAuditStatus" role="status">尚未檢查</p><div id="artAuditList"></div><button id="recheckArt" type="button" class="btn">重新檢查插畫</button></details>
+<details class="panel extras"><summary>語音來源與授權</summary><p>數位發展部，CNS11643中文標準交換碼全字庫網站，政府資料開放授權條款-第1版。單音錄音由 danibram/pwa-jiayou 轉為 MP3，來源版本 ca4ebdb213810fa011a0164a6ef83a2679bfd11b。遊戲以音節順序播放。</p><p><a href="https://www.cns11643.gov.tw" target="_blank" rel="noopener noreferrer">全字庫</a>・<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款</a>・<a href="https://github.com/danibram/pwa-jiayou" target="_blank" rel="noopener noreferrer">MP3 轉檔來源</a></p></details><div class="footer">小小商店街｜注音・英文共用經營 3.46｜不需登入帳號遊玩</div>
 <noscript><p>此遊戲需要 JavaScript。請使用 Safari 或 Chrome 開啟網站。</p></noscript></main>
-<script src="shared-wallet.js?v=342"></script>
+<script src="shared-wallet.js?v=346"></script>
 <script src="audio/part1.js"></script>
 <script src="audio/part2.js"></script>
 <script src="audio/part3.js"></script>
@@ -559,7 +594,82 @@ async function deliverJob(){
 }
 
 $('navManager').onclick=()=>{if(page!=='manager'&&!economyBusy)visit(currentShop(),true)};
-function showPage(p){if(economyBusy&&page==='manager')return;hushShop();job=null;$('storeHead').hidden=!['shop','manager'].includes(p);$('playSettings').open=false;if(p==='manager')bookShop=currentShop();$('managerPage').hidden=p!=='manager';if(p==='manager'){reloadTownData();manager()}page=p;selectedPlot=-1;decorEditing=false;selectedDecor=null;dragDecor=null;stopRecording();try{if(synth)synth.cancel()}catch(e){};const map={manager:'navManager',town:'navTown',shop:'navShop',decor:'navDecor',album:'navAlbum'};Object.keys(map).forEach(k=>{const b=$(map[k]);b.className=(k===p?'active ':'')+(k==='decor'?'coinTab':'');b.setAttribute('aria-current',k===p?'page':'false')});$('worldPanel').hidden=p!=='town'&&p!=='shop';$('townPage').hidden=p!=='town';$('shopPage').hidden=p!=='shop';$('decorPage').hidden=p!=='decor';$('albumPage').hidden=p!=='album';$('shopAwning').hidden=p!=='shop';$('roomName').textContent=currentShop().name+' · '+tally(currentShop());if(p==='town'){renderDecor();renderAnimals();}if(p==='album')renderCollection();if(typeof window.scrollTo==='function')window.scrollTo(0,0)}
+let cashTicket=null,cashDeck=[],cashDeckStore='',cashLast='',cashGuestIndex=0;
+const tillSum=a=>a.reduce((x,y)=>x+y,0);
+function cashProblem(mode,max){
+ const pair=mode==='add'||mode==='pair',change=mode==='change'||mode==='pair';
+ const paid=change?(max===20?20:10):0;
+ const total=(pair?2:1)+Math.floor(Math.random()*(max-(change?1:0)-(pair?1:0)));
+ const first=pair?1+Math.floor(Math.random()*(total-1)):total;
+ return {prices:pair?[first,total-first]:[first],paid,total,goal:change?paid-total:total}
+}
+function cashStart(){
+ reloadTownData();const sel=$('cashStore'),old=sel.value||shopId;
+ sel.replaceChildren(...shops.filter(openShop).map(s=>new Option(s.name,s.id)));
+ if([...sel.options].some(o=>o.value===old))sel.value=old;
+ newCash()
+}
+function newCash(){
+ if(economyBusy)return;
+ const shop=shops.find(s=>s.id===$('cashStore').value);
+ if(!shop||!openShop(shop))return;
+ const max=+$('cashLimit').value,mode=$('cashMode').value;
+ let p=cashProblem(mode,max);
+ for(let i=0;i<10&&p.goal===cashTicket?.goal;i++)p=cashProblem(mode,max);
+ if(cashDeckStore!==shop.id){cashDeck=[];cashDeckStore=shop.id}
+ const items=[];
+ for(const price of p.prices){
+ if(!cashDeck.length)cashDeck=shuffle(stock(shop).map(x=>shop.items.find(v=>v.w===x[3])));
+ const idx=cashDeck.findIndex(v=>v.w!==cashLast&&!items.includes(v));
+ const item=cashDeck.splice(idx<0?0:idx,1)[0];items.push(item);cashLast=item.w
+ }
+ const person=customers[cashGuestIndex++%customers.length][1];
+ cashTicket={...p,items,coins:[],done:false,max};
+ const task=p.paid?'要找回多少元？':items.length===2?'兩樣一共多少元？':'請拿出剛好的錢。';
+ $('cashBill').innerHTML='<div class="cashGuest"><div>'+StreetArt.animal(person)+'</div>'+person+(p.paid?'付了 '+p.paid+' 元':'想買'+(items.length===2?'這兩樣':'這個'))+'</div><div class="cashGoods">'+items.map((v,i)=>'<div><div class="cashArt">'+visual(v)+'</div>'+v.w+'<b>'+p.prices[i]+' 元</b></div>').join('')+'</div><h3>'+task+'</h3>';
+ $('cashHint').hidden=true;$('cashNote').textContent='點硬幣放進盤子，答對賺 10 枚金幣。';
+ $('cashOK').textContent=p.paid?'找錢':'付錢';cashPaint()
+}
+function cashPaint(){
+ const t=cashTicket,sum=tillSum(t.coins),w=wallet.snapshot();for(const id of ['cashStore','cashMode','cashLimit'])$(id).disabled=economyBusy;
+ $('cashAmount').textContent=(t.paid?'找回 ':'拿出 ')+sum+' 元';
+ $('cashTray').innerHTML=t.coins.map(v=>'<span class="money m'+v+'">'+v+'</span>').join('')||'練習用硬幣，不扣金幣';
+ $('cashUndo').disabled=$('cashClear').disabled=t.done||!sum||economyBusy;
+ $('cashHelp').disabled=t.done||economyBusy;
+ $('cashOK').disabled=economyBusy||(!sum&&!t.done);
+ $('cashKeys').replaceChildren();
+ for(const v of [1,5,10]){
+ const b=document.createElement('button');b.className='money m'+v;b.textContent=v;b.setAttribute('aria-label','放入 '+v+' 元');b.disabled=t.done||sum+v>t.max||economyBusy;
+ b.onclick=()=>{if(!economyBusy&&!t.done&&t===cashTicket&&tillSum(t.coins)+v<=t.max){t.coins.push(v);$('cashNote').textContent='放好了就按「'+(t.paid?'找錢':'付錢')+'」。';cashPaint()}};
+ $('cashKeys').append(b)
+ }
+ $('cashStars').textContent='★'.repeat(w.mission)+'☆'.repeat(5-w.mission)+'　共用任務集滿 5 星 ＋10 枚'
+}
+$('cashUndo').onclick=()=>{if(!economyBusy&&!cashTicket.done){cashTicket.coins.pop();$('cashNote').textContent='';cashPaint()}};
+$('cashClear').onclick=()=>{if(!economyBusy&&!cashTicket.done){cashTicket.coins=[];$('cashNote').textContent='';cashPaint()}};
+$('cashHelp').onclick=()=>{
+ const t=cashTicket,box=$('cashHint');if(t.done||economyBusy)return;
+ const dots=(n,c)=>'<i class="'+c+'"></i>'.repeat(n);
+ box.innerHTML=(t.paid?'付的錢扣掉商品的錢，數一數空心圈。':t.prices.length===2?'把兩種顏色的點加起來。':'一個點是 1 元，數數看。')+'<br>'+dots(t.prices[0],'')+dots(t.prices[1]||0,'used')+(t.paid?dots(t.goal,'left'):'')+'<br>'+(t.paid?t.paid+' − '+(t.prices.length===2?'('+t.prices.join(' + ')+')':t.total):t.prices.join(' + '))+' = ？';box.hidden=false
+};
+$('cashOK').onclick=async()=>{
+ const t=cashTicket;if(!t||economyBusy||page!=='cash')return;
+ if(t.done){newCash();return}
+ const sum=tillSum(t.coins);if(!sum)return;
+ if(sum!==t.goal){answerTone(false);$('cashNote').textContent=sum<t.goal?'還少一點，再放幾枚。':'多了一點，試試退一枚。';return}
+ economyBusy=true;answerTone(true);cashPaint();
+ try{
+ const r=await wallet.earn('math',true);
+ t.done=true;$('cashOK').textContent='下一位客人';
+ const expr=t.prices.join(' + ')+(t.prices.length>1?' = '+t.total:'');
+ $('cashHint').hidden=false;$('cashHint').textContent=(t.prices.length>1?expr+' 元　':'')+(t.paid?t.paid+' − '+t.total+' = '+t.goal+' 元':'收了 '+t.goal+' 元');
+ $('cashNote').textContent='答對了！獲得 '+r.total+' 枚金幣'+(r.bonus?'（含集星獎勵）':'')
+ }catch{$('cashNote').textContent='金幣未存入，請確認儲存空間後再試。'}
+ finally{economyBusy=false;updateMeta();cashPaint()}
+};
+for(const id of ['cashStore','cashMode','cashLimit'])$(id).onchange=newCash;
+$('navCash').onclick=()=>{if(page!=='cash'&&!economyBusy)showPage('cash')};
+function showPage(p){if(economyBusy&&['manager','cash'].includes(page))return;$('cashPage').hidden=p!=='cash';if(p==='cash')cashStart();hushShop();job=null;$('storeHead').hidden=!['shop','manager'].includes(p);$('playSettings').open=false;if(p==='manager')bookShop=currentShop();$('managerPage').hidden=p!=='manager';if(p==='manager'){reloadTownData();manager()}page=p;selectedPlot=-1;decorEditing=false;selectedDecor=null;dragDecor=null;stopRecording();try{if(synth)synth.cancel()}catch(e){};const map={cash:'navCash',manager:'navManager',town:'navTown',shop:'navShop',decor:'navDecor',album:'navAlbum'};Object.keys(map).forEach(k=>{const b=$(map[k]);b.className=(k===p?'active ':'')+(k==='decor'?'coinTab':'');b.setAttribute('aria-current',k===p?'page':'false')});$('worldPanel').hidden=p!=='town'&&p!=='shop';$('townPage').hidden=p!=='town';$('shopPage').hidden=p!=='shop';$('decorPage').hidden=p!=='decor';$('albumPage').hidden=p!=='album';$('shopAwning').hidden=p!=='shop';$('roomName').textContent=currentShop().name+' · '+tally(currentShop());if(p==='town'){renderDecor();renderAnimals();}if(p==='album')renderCollection();if(typeof window.scrollTo==='function')window.scrollTo(0,0)}
 function buildShops(){$('shops').replaceChildren();shops.forEach(s=>{const b=document.createElement('button'),open=openShop(s);b.type='button';b.className='shopbtn'+(s.id===shopId?' active':'')+(open?'':' locked');b.style.setProperty('--shop',s.color);b.innerHTML='<div class="building">'+window.StreetArt.shop(s.color,s.items[0].w,!open)+(open?facade(s):'')+'</div><div class="name">'+s.name+'</div><div class="small">'+(open?tally(s):'開店 '+s.price+' 枚金幣')+'</div>';b.onclick=async()=>{if(decorEditing||economyBusy)return;reloadTownData();if(!openShop(s)){economyBusy=true;try{let alreadyOpen=false;const r=await wallet.spend(s.price,()=>commitTown(()=>{data.unlocked.push(s.id)}),()=>{reloadTownData();alreadyOpen=openShop(s);return !alreadyOpen});if(!r.ok&&!alreadyOpen){$('streetMessage').textContent='還差 '+Math.max(0,s.price-r.wallet.balance)+' 枚金幣，就能開 '+s.name+'！';updateMeta();return}$('streetMessage').textContent=s.name+' 開幕囉！'}catch(e){economyError('streetMessage');return}finally{economyBusy=false}}else{$('streetMessage').textContent='歡迎來到'+s.name+'！'}visit(s,false)};addStore(s,b,open)});}
 function wordPool(){const s=currentShop(),all=s.items;if($('wordScope').value==='level')return stock(s).map(a=>all.find(i=>i.w===a[3]));return $('wordScope').value==='new'?all.filter(it=>it.batch===314):all}
 function buildWordDeck(){const pool=wordPool(),collected=it=>data.collected.includes(currentShop().name+'-'+it.w);return [...shuffle(pool.filter(it=>it.batch===314&&!collected(it))),...shuffle(pool.filter(it=>it.batch===313&&!collected(it))),...shuffle(pool.filter(it=>!it.newWord&&!collected(it))),...shuffle(pool.filter(collected))]}
@@ -758,7 +868,7 @@ async function finishOrder(){if(economyBusy||done||(stage!=='deliver'&&mode!=='s
 function nextQuestion(){if(!done)return;round=(round+1)%5;nextItem()}
 function renderMiniStreet(){}
 function renderCollection(){$('collection').replaceChildren();let total=0;shops.forEach(s=>{const section=document.createElement('section');section.className='albumGroup';const count=s.items.filter(it=>data.collected.includes(s.name+'-'+it.w)).length;total+=count;const title=document.createElement('h3');title.innerHTML=s.name+'<small>'+count+' / '+s.items.length+'</small>';const grid=document.createElement('div');grid.className='collection';s.items.forEach(it=>{const got=data.collected.includes(s.name+'-'+it.w),el=document.createElement(got?'button':'div');el.className='collect'+(got?'':' locked');if(got){el.type='button';el.innerHTML='<div class="pic">'+visual(it)+'</div><div>'+it.w+'</div>';el.setAttribute('aria-label','聽'+it.w);el.onclick=()=>playRecording(it.a,it.w,true)}else{el.textContent='？';el.setAttribute('aria-label','尚未收集')}grid.append(el)});section.append(title,grid);$('collection').append(section)});$('albumCount').textContent='已收集 '+total+' / '+shops.reduce((n,s)=>n+s.items.length,0)+' 種商品'}
-function updateWalletMeta(){const w=wallet.snapshot();data.coins=w.balance;$('coins').textContent=w.balance;$('coins').setAttribute('aria-label','金幣 '+w.balance+' 枚');$('count').textContent='完成 '+(w.zhCount+w.enCount)+' 題（注音 '+w.zhCount+'・英文 '+w.enCount+'）';$('missionCount').textContent='★'.repeat(w.mission)+'☆'.repeat(5-w.mission);$('missionCount').setAttribute('aria-label','已集 '+w.mission+' 星')}
+function updateWalletMeta(){const w=wallet.snapshot();data.coins=w.balance;$('coins').textContent=w.balance;$('coins').setAttribute('aria-label','金幣 '+w.balance+' 枚');$('count').textContent='完成 '+(w.zhCount+w.enCount+(w.mathCount||0))+' 題（注音 '+w.zhCount+'・英文 '+w.enCount+'・數學 '+(w.mathCount||0)+'）';$('missionCount').textContent='★'.repeat(w.mission)+'☆'.repeat(5-w.mission);$('missionCount').setAttribute('aria-label','已集 '+w.mission+' 星')}
 function updateMeta(){$('roomName').textContent=currentShop().name+' · '+tally(currentShop());updateWalletMeta();buildShops();renderDecor();renderMiniStreet();renderCollection()}
 function renderGame(){const p=stage==='pick',spell=stage==='spell',deliver=stage==='deliver';$('roundLabel').textContent='第 '+(round+1)+' / 5 位客人';$('progress').replaceChildren(...Array.from({length:5},(_,i)=>{const e=document.createElement('span');if(i<round+(done?1:0))e.className='on';return e}));$('customerFace').innerHTML=window.StreetArt.animal(guest[1]);$('customer').textContent=mode==='symbols'?'一起認識注音！':done?guest[1]+'：謝謝小老闆！':guest[1]+'：我想買這個！';$('itemIcon').innerHTML=visual(current);$('itemIcon').className='icon'+(mode==='symbols'?' symbol-art':'');drawSteps();buildWord();$('sayPart').hidden=mode==='symbols'||p||done||deliver;$('sayAll').textContent=mode==='symbols'?'🔊 聽符號':'🔊 聽整個詞';$('instruction').textContent=p?'從貨架選出客人要的商品':deliver?'商品準備好了':done?'成功交貨！':mode==='symbols'?'找出相同的注音符號':'第 '+(part+1)+' 個字'+(includesTone()?'・包含聲調':'・不用加聲調');$('keynote').textContent=includesTone()?'一聲不加符號；其他聲調要輸入':mode==='symbols'?'找一樣的符號':'不用加聲調';$('slots').hidden=!spell;if(spell)buildSlots();$('feedback').textContent=feedback;$('pickBox').hidden=!p;$('play').hidden=!spell;$('delivery').hidden=!deliver;$('reward').hidden=!done;if(deliver)$('bagItem').innerHTML=deliveryBag(current.w);else if(!done)$('bagItem').replaceChildren();$('rewardCoins').textContent='獲得 '+(earned+bonus)+' 枚金幣'+(bonus?'（含任務獎勵 '+bonus+' 枚）':'');$('roundEnd').textContent=round===4?'這一輪完成了！可以休息或逛逛裝飾小舖。':'';$('next').textContent=round===4?'開始下一輪':'下一位客人';if(p)renderShelf();if(spell)drawKeys()}
 function renderAll(){updateMeta();renderGame()}
@@ -767,7 +877,7 @@ $('mode').onchange=e=>{ mode=e.target.value; $('wordScope').disabled=mode==='sym
 $('testVoice').onclick=()=>playRecording(['fan4'],'飯'); $('fallbackVoice').onclick=()=>{stopRecording();speak(lastSpeechText||(mode==='symbols'?symbolTarget:current.w));}; $('hideWords').onchange=renderGame; $('item').onclick=sayAll; $('sayAll').onclick=sayAll; $('sayPart').onclick=sayPart; $('hint').onclick=()=>{ hint=!hint; feedback=hint?'跟著亮起的按鍵試試看。':''; renderGame(); }; $('back').onclick=()=>{ typed=typed.slice(0,-1); feedback=''; renderGame(); }; $('clear').onclick=()=>{ typed=''; feedback=''; renderGame(); }; $('submit').onclick=submit; $('deliver').onclick=finishOrder; $('next').onclick=nextQuestion; $('reset').onclick=async()=>{if(economyBusy||!confirm('重設商店街會清除共用金幣、任務進度、注音遊戲紀錄、裝飾、開店與圖鑑。英文單字及答題紀錄保留。確定嗎？'))return;economyBusy=true;try{await wallet.resetTown(()=>commitTown(()=>{data=initialData()}));shopId='breakfast';round=0;restartDeck();updateMeta();showPage('town')}catch(e){alert('遊戲資料無法儲存，未完成重設。')}finally{economyBusy=false}};
 const keyboardRows=['1ㄅ 2ㄉ 3ˇ 4ˋ 5ㄓ 6ˊ 7˙ 8ㄚ 9ㄞ 0ㄢ -ㄦ','qㄆ wㄊ eㄍ rㄐ tㄔ yㄗ uㄧ iㄛ oㄟ pㄣ','aㄇ sㄋ dㄎ fㄑ gㄕ hㄘ jㄨ kㄜ lㄠ ;ㄤ','zㄈ xㄌ cㄏ vㄒ bㄖ nㄙ mㄩ ,ㄝ .ㄡ /ㄥ']; const keyMap={}; keyboardRows.join(' ').split(' ').forEach(x=>keyMap[x[0]]=x.slice(1)); document.addEventListener('keydown',e=>{ if(page!=='shop'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||['INPUT','SELECT'].includes(document.activeElement.tagName)) return; if(e.key==='Enter'){ if(document.activeElement.tagName==='BUTTON')return; e.preventDefault(); done ? $('next').click() : stage==='deliver' ? finishOrder() : submit(); } else if(e.key==='Backspace'){ e.preventDefault(); if(!done) $('back').click(); } else if(!done&&keyMap[e.key.toLowerCase()]){ e.preventDefault(); addKey(keyMap[e.key.toLowerCase()]); } else if(!done&&[...symbols,...tone].includes(e.key)){ e.preventDefault(); addKey(e.key); } });
 $('artAudit').ontoggle=()=>{if($('artAudit').open&&!$('artAuditList').children.length)inspectArtwork()};$('recheckArt').onclick=inspectArtwork;
-restartDeck();renderAll();const startView=new URLSearchParams(location.search).get('view');showPage(['town','decor','album','shop','manager'].includes(startView)?startView:'town');
+restartDeck();renderAll();const startView=new URLSearchParams(location.search).get('view');showPage(['town','decor','album','shop','manager','cash'].includes(startView)?startView:'town');
 wallet.subscribe(()=>{if(economyBusy)return;if(decorEditing){updateWalletMeta();updateLandGoal()}else updateMeta()});window.addEventListener('storage',e=>{if(e.key===storageKey&&!economyBusy&&!decorEditing){reloadTownData();updateMeta()}});window.addEventListener('pageshow',()=>{if(!economyBusy&&!decorEditing){reloadTownData();updateMeta()}});
 let decorResizeTimer;window.addEventListener('resize',()=>{clearTimeout(decorResizeTimer);decorResizeTimer=setTimeout(()=>{if(page==='town'&&!dragDecor){syncLandLayout();fitTownDecor();if(!decorEditing)renderAnimals()}},90)});
 if(typeof window.setInterval==='function')window.setInterval(()=>{if(page==='town'&&!decorEditing&&!document.hidden&&animalTargets().length>0){animalRound++;renderAnimals()}},48000);
