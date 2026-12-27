@@ -13,13 +13,13 @@ function legacy(){
  return {version:1,balance:sum(zh.coins,en.coins),zhCount:n(zh.count),enCount:Math.max(enCorrect,Math.floor(n(en.coins)/10)),mission:n(zh.orders)%5};
 }
 let memory=readJSON(KEY);
-if(!sane(memory)){memory=legacy();try{localStorage.setItem(KEY,JSON.stringify(memory))}catch(e){}}
+if(!sane(memory)){memory=legacy();try{if(!localStorage.getItem('street-full-restore-pending'))localStorage.setItem(KEY,JSON.stringify(memory))}catch(e){}}
 function snapshot(){const x=readJSON(KEY);if(sane(x))memory=x;return {...memory}}
 function write(x){if(!sane(x))throw Error('金幣資料無效');localStorage.setItem(KEY,JSON.stringify(x));memory=x;return {...x}}
 function notify(){window.dispatchEvent(new CustomEvent('street-wallet-change',{detail:snapshot()}))}
 function exclusive(fn){return navigator.locks&&typeof navigator.locks.request==='function'?navigator.locks.request(LOCK,fn):Promise.resolve().then(fn)}
 async function transaction(fn,apply){
- const result=await exclusive(()=>{const prev=snapshot(),next={...prev},result=fn(next);
+ const result=await exclusive(()=>{if(localStorage.getItem('street-full-restore-pending'))throw Error('完整遊戲還原中');const prev=snapshot(),next={...prev},result=fn(next);
   if(result===false)return {ok:false,wallet:prev};
   const committed=write(next);
   try{if(apply)apply(committed,result)}catch(e){write(prev);throw e}
@@ -56,7 +56,7 @@ function openGift(apply){return transaction(w=>{
  },apply)}
 function earn(source,mission=true,apply,detail={}){if(source!=='zh'&&source!=='en'&&source!=='manager'&&source!=='math')return Promise.reject(Error('不正確的學習來源'));return transaction(w=>{
  let bonus=0;if(mission){progress(w,source,detail);w.mission=(w.mission+1)%5;if(w.mission===0)bonus=10}
- const earned=source==='manager'?30:10,counter=source==='math'?'mathCount':source==='en'?'enCount':'zhCount';w[counter]=sum(w[counter],1);w.balance=sum(w.balance,earned+bonus);return {earned,bonus,total:earned+bonus};
+ const earned=source==='manager'?30:10,counter=source==='math'?'mathCount':(source==='en'||source==='manager')?'enCount':'zhCount';w[counter]=sum(w[counter],1);w.balance=sum(w.balance,earned+bonus);return {earned,bonus,total:earned+bonus};
  },apply)}
 function spend(amount,apply,guard){if(!Number.isSafeInteger(amount)||amount<0)return Promise.reject(Error('不正確的金幣金額'));return transaction(w=>{if(w.balance<amount||(guard&&!guard()))return false;w.balance-=amount;return {spent:amount}},apply)}
 function resetTown(apply){return transaction(w=>{delete w.daily;delete w.opened;delete w.stickers;delete w.boxes;delete w.lastGift;w.balance=0;w.mathCount=0;w.zhCount=0;w.mission=0;return {}},apply)}
