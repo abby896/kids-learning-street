@@ -115,6 +115,8 @@ check(await event(req('?view=gift&v=999'))===fakeResponse&&await event(req('engl
 check(await event(req('unknown-page'))===undefined,'offline worker does not intercept unrelated pages');
 const required=[...main.matchAll(/<script[^>]*src="([^"]*)"/g)].map(x=>x[1]);
 check(required.every(p=>files['offline.js'].includes(JSON.stringify(p)))&&files['offline.js'].includes('voices334/41.json')&&files['offline.js'].includes('words336/9.js'),'offline manifest includes main scripts and all AI voice chunk ranges');
+check(files['offline.js'].includes('park-motion.css?v=322')&&files['offline.js'].includes('art/decor-347-lake.webp')&&files['offline.js'].includes('art/park-320-shell.webp')&&files['sw.js'].includes('art/decor-321-swingseat.webp'),'offline manifest includes park CSS, decor images and animation layers');
+const ofs=files['offline.js'],oa=ofs.indexOf('async function verify('),ob=ofs.indexOf('async function prepare(',oa);const verify=new Function('const VERSION="353";'+ofs.slice(oa,ob)+';return verify')();for(const [p,ty] of [['voices334/41.json','application/json'],['words336/9.js','text/javascript'],['park-motion.css?v=322','text/css'],['art/decor-347-lake.webp','image/webp']])await verify({ok:true,headers:{get:()=>ty}},p);check(true,'offline downloader accepts correct JS/JSON/CSS/WebP MIME types without treating JSON as JS');
 for(const r of results)log('PASS '+r);
 return results;
 }
