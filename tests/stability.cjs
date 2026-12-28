@@ -103,20 +103,20 @@ check(targets.every(t=>new Set(visits.map(v=>v.indexOf(t.id))).size===7)&&visits
 const base='https://example.test/game/',handlers={},cacheMap=new Map(),cache={match:async r=>cacheMap.get(typeof r==='string'?r:r.url),put:async(r,res)=>cacheMap.set(typeof r==='string'?r:r.url,res)};
 const self={registration:{scope:base},addEventListener:(name,cb)=>handlers[name]=cb,clients:{claim:async()=>{}}};
 const caches={open:async()=>cache,keys:async()=>[],delete:async()=>true};
-const fakeResponse={ok:true,status:200,headers:{get:()=> 'text/html'},clone(){return this},text:async()=>'<html data-street-version="353">'};
+const fakeResponse={ok:true,status:200,headers:{get:()=> 'text/html'},clone(){return this},text:async()=>'<html data-street-version="354">'};
 let online=true;const fetch=async()=>{if(!online)throw Error('offline');return fakeResponse};
 const URLCtor=globalThis.URL||class{constructor(value,baseValue){const abs=/^https?:\/\//.test(value)?value:(baseValue||'').replace(/[^/]*$/,'')+value;this.href=abs;const m=abs.match(/^(https?:\/\/[^/]+)([^?#]*)/);this.origin=m[1];this.pathname=m[2]||'/'}};
 new Function('self','caches','fetch','URL','Response','AbortController','setTimeout','clearTimeout',files['sw.js'])(self,caches,fetch,URLCtor,globalThis.Response||class{},globalThis.AbortController||class{constructor(){this.signal={}}abort(){}},setTimeout,clearTimeout);
 const req=(path,mode='navigate')=>({url:base+path,method:'GET',mode,headers:{has:()=>false}});
 async function event(request){let p;handlers.fetch({request,respondWith:v=>p=v});return p?await p:undefined}
-await event(req('?v=353'));await event(req('english/?view=review&v=353'));
+await event(req('?v=354'));await event(req('english/?view=review&v=354'));
 online=false;
 check(await event(req('?view=gift&v=999'))===fakeResponse&&await event(req('english/?v=999&view=daily'))===fakeResponse,'offline service worker navigates root and English view URLs through canonical cached HTML');
 check(await event(req('unknown-page'))===undefined,'offline worker does not intercept unrelated pages');
 const required=[...main.matchAll(/<script[^>]*src="([^"]*)"/g)].map(x=>x[1]);
 check(required.every(p=>files['offline.js'].includes(JSON.stringify(p)))&&files['offline.js'].includes('voices334/41.json')&&files['offline.js'].includes('words336/9.js'),'offline manifest includes main scripts and all AI voice chunk ranges');
 check(files['offline.js'].includes('park-motion.css?v=322')&&files['offline.js'].includes('art/decor-347-lake.webp')&&files['offline.js'].includes('art/park-320-shell.webp')&&files['sw.js'].includes('art/decor-321-swingseat.webp'),'offline manifest includes park CSS, decor images and animation layers');
-const ofs=files['offline.js'],oa=ofs.indexOf('async function verify('),ob=ofs.indexOf('async function prepare(',oa);const verify=new Function('const VERSION="353";'+ofs.slice(oa,ob)+';return verify')();for(const [p,ty] of [['voices334/41.json','application/json'],['words336/9.js','text/javascript'],['park-motion.css?v=322','text/css'],['art/decor-347-lake.webp','image/webp']])await verify({ok:true,headers:{get:()=>ty}},p);check(true,'offline downloader accepts correct JS/JSON/CSS/WebP MIME types without treating JSON as JS');
+const ofs=files['offline.js'],oa=ofs.indexOf('async function verify('),ob=ofs.indexOf('async function prepare(',oa);const verify=new Function('const VERSION="354";'+ofs.slice(oa,ob)+';return verify')();for(const [p,ty] of [['voices334/41.json','application/json'],['words336/9.js','text/javascript'],['park-motion.css?v=322','text/css'],['art/decor-347-lake.webp','image/webp']])await verify({ok:true,headers:{get:()=>ty}},p);check(true,'offline downloader accepts correct JS/JSON/CSS/WebP MIME types without treating JSON as JS');
 for(const r of results)log('PASS '+r);
 return results;
 }
