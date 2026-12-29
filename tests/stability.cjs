@@ -103,13 +103,13 @@ check(targets.every(t=>new Set(visits.map(v=>v.indexOf(t.id))).size===7)&&visits
 const base='https://example.test/game/',handlers={},cacheMap=new Map(),cache={match:async r=>cacheMap.get(typeof r==='string'?r:r.url),put:async(r,res)=>cacheMap.set(typeof r==='string'?r:r.url,res)};
 const self={registration:{scope:base},addEventListener:(name,cb)=>handlers[name]=cb,clients:{claim:async()=>{}}};
 const caches={open:async()=>cache,keys:async()=>[],delete:async()=>true};
-const fakeResponse={ok:true,status:200,headers:{get:()=> 'text/html'},clone(){return this},text:async()=>'<html data-street-version="355">'};
+const fakeResponse={ok:true,status:200,headers:{get:()=> 'text/html'},clone(){return this},text:async()=>'<html data-street-version="356">'};
 let online=true;const fetch=async()=>{if(!online)throw Error('offline');return fakeResponse};
 const URLCtor=globalThis.URL||class{constructor(value,baseValue){const abs=/^https?:\/\//.test(value)?value:(baseValue||'').replace(/[^/]*$/,'')+value;this.href=abs;const m=abs.match(/^(https?:\/\/[^/]+)([^?#]*)/);this.origin=m[1];this.pathname=m[2]||'/'}};
 new Function('self','caches','fetch','URL','Response','AbortController','setTimeout','clearTimeout',files['sw.js'])(self,caches,fetch,URLCtor,globalThis.Response||class{},globalThis.AbortController||class{constructor(){this.signal={}}abort(){}},setTimeout,clearTimeout);
 const req=(path,mode='navigate')=>({url:base+path,method:'GET',mode,headers:{has:()=>false}});
 async function event(request){let p;handlers.fetch({request,respondWith:v=>p=v});return p?await p:undefined}
-await event(req('?v=355'));await event(req('english/?view=review&v=355'));
+await event(req('?v=356'));await event(req('english/?view=review&v=356'));
 online=false;
 check(await event(req('?view=gift&v=999'))===fakeResponse&&await event(req('english/?v=999&view=daily'))===fakeResponse,'offline service worker navigates root and English view URLs through canonical cached HTML');
 check(await event(req('unknown-page'))===undefined,'offline worker does not intercept unrelated pages');
@@ -118,10 +118,20 @@ H.remember('a','one');H.remember('a','two');
 check(H.prioritize(['two','three','one'],'a').join(',')==='three,one,two','recent practice items deferred, preserving all questions and oldest first');
 check(H.prioritize(['two'],'a')[0]==='two'&&H.prioritize(['one','two'],'b').join(',')==='one,two','single-word review never stuck; independent scopes preserve priority');
 check(H.prioritize(['new1','new2','two'],'a').join(',')==='new1,new2,two','non-recent newly unlocked questions preserve their priority');
+const managerStart=main.indexOf('function beginOrder('),managerEnd=main.indexOf('let feedbackToneId',managerStart);
+const startManager=new Function("let economyBusy=false,job=null;const reloadTownData=()=>{},openShop=()=>true,manager=()=>{},ledger=()=>({level:1,sales:8}),nextTicket=()=>({word:'玉米',others:['豆漿','蛋餅'],turn:3}),shuffle=a=>a,shopRiddles={玉米:'riddle'},drawOrder=()=>{},window={scrollTo(){}};"+main.slice(managerStart,managerEnd)+";return style=>{beginOrder({id:'breakfast',items:[{w:'玉米',z:['ㄩˋ','ㄇㄧˇ']},{w:'豆漿'},{w:'蛋餅'}]},style);return job}")();
+const normal=startManager('normal'), listening=startManager('listening');
+check(normal.style==='normal'&&normal.riddle==='riddle'&&normal.options.length===3,'normal manager keeps original riddle and distractors');
+check(listening.style==='listening'&&!listening.englishShown&&!listening.chineseShown&&listening.riddle===null&&listening.check===null&&listening.options.length===3,'listening manager starts without written clues or yes/no shortcut, same choice count');
+check(main.includes('hideEnglish=listening&&pick&&!job.englishShown')&&main.includes('aria-controls="orderEnglish orderTextTools"')&&main.includes('job.chineseShown=$')&&main.includes('beginOrder(s,order.style)'),'listening scaffold is optional and next order preserves selected mode');
+const requestText=main.match(/const requests=(\{.*?\}),voicePaths=/)[1],shopText=main.match(/const shops=(\[.*\]);/)[1],productText=main.match(/const productEnglish=(\{.*\});/)[1],trackText=main.match(/const streetTracks=new Map\((\[.*\])\.map/)[1];
+const tracks=new Map(JSON.parse(trackText)),requests=JSON.parse(requestText),shops=JSON.parse(shopText),productEnglish=JSON.parse(productText);
+const orderStart=main.indexOf('function orderLines('),orderEnd=main.indexOf('\n}',orderStart)+2,lines=new Function('requests','productEnglish',main.slice(orderStart,orderEnd)+';return orderLines')(requests,productEnglish);
+const allLines=shops.flatMap(s=>requests[s.id].flatMap((_,i)=>lines(s,i).map(x=>x[1])));check(allLines.length===660&&allLines.every(l=>tracks.has(l)),'all 660 listening order lines map to existing character audio tracks');
 const required=[...main.matchAll(/<script[^>]*src="([^"]*)"/g)].map(x=>x[1]);
 check(required.every(p=>files['offline.js'].includes(JSON.stringify(p)))&&files['offline.js'].includes('voices334/41.json')&&files['offline.js'].includes('words336/9.js'),'offline manifest includes main scripts and all AI voice chunk ranges');
 check(files['offline.js'].includes('park-motion.css?v=322')&&files['offline.js'].includes('art/decor-347-lake.webp')&&files['offline.js'].includes('art/park-320-shell.webp')&&files['sw.js'].includes('art/decor-321-swingseat.webp'),'offline manifest includes park CSS, decor images and animation layers');
-const ofs=files['offline.js'],oa=ofs.indexOf('async function verify('),ob=ofs.indexOf('async function prepare(',oa);const verify=new Function('const VERSION="355";'+ofs.slice(oa,ob)+';return verify')();for(const [p,ty] of [['voices334/41.json','application/json'],['words336/9.js','text/javascript'],['park-motion.css?v=322','text/css'],['art/decor-347-lake.webp','image/webp']])await verify({ok:true,headers:{get:()=>ty}},p);check(true,'offline downloader accepts correct JS/JSON/CSS/WebP MIME types without treating JSON as JS');
+const ofs=files['offline.js'],oa=ofs.indexOf('async function verify('),ob=ofs.indexOf('async function prepare(',oa);const verify=new Function('const VERSION="356";'+ofs.slice(oa,ob)+';return verify')();for(const [p,ty] of [['voices334/41.json','application/json'],['words336/9.js','text/javascript'],['park-motion.css?v=322','text/css'],['art/decor-347-lake.webp','image/webp']])await verify({ok:true,headers:{get:()=>ty}},p);check(true,'offline downloader accepts correct JS/JSON/CSS/WebP MIME types without treating JSON as JS');
 for(const r of results)log('PASS '+r);
 return results;
 }
