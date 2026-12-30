@@ -113,6 +113,55 @@ await event(req('?v=356'));await event(req('english/?view=review&v=356'));
 online=false;
 check(await event(req('?view=gift&v=999'))===fakeResponse&&await event(req('english/?v=999&view=daily'))===fakeResponse,'offline service worker navigates root and English view URLs through canonical cached HTML');
 check(await event(req('unknown-page'))===undefined,'offline worker does not intercept unrelated pages');
+// Exercise the worker's real install/activate/fetch event handlers with independent cache storage.
+const offlineCore=JSON.parse(files['sw.js'].match(/const CORE=(\[.*?\]),VOICES=/)[1]);
+function workerFixture(failure=''){
+ const buckets=new Map(),events={},calls=[];let isOnline=true,claimed=0,mismatchAfter=false;
+ const resp=(body,type='text/html',status=200)=>({ok:status>=200&&status<300,status,headers:{get:()=>type},clone(){return this},text:async()=>body});
+ const key=x=>typeof x==='string'?x:x.url;
+ const cacheFor=name=>{if(!buckets.has(name))buckets.set(name,new Map());const m=buckets.get(name);return {keys:async()=>[...m.keys()].map(url=>({url})),match:async k=>m.get(key(k)),put:async(k,v)=>m.set(key(k),v),delete:async k=>m.delete(key(k))}};
+ const c={open:async n=>cacheFor(n),keys:async()=>[...buckets.keys()],delete:async n=>buckets.delete(n)};
+ const MIME=p=>p.endsWith('.js')?'text/javascript':p.endsWith('.css')?'text/css':p.endsWith('.webp')?'image/webp':p.endsWith('.json')?'application/json':'text/html';
+ const network=async request=>{
+  const u=key(request),p=new URLCtor(u).pathname;calls.push(u);
+  if(!isOnline||failure==='interrupted'&&u.includes('offline.js?v=356-2'))throw Error('network interrupted');
+  const html=p.endsWith('.html')||p.endsWith('/');return html?resp('<html data-street-version="'+(mismatchAfter||failure==='mismatch'&&p.endsWith('english/index.html')?'355':'356')+'">'):resp('asset',MIME(p));
+ };
+ const w={registration:{scope:base,update:async()=>{}},addEventListener:(n,f)=>events[n]=f,clients:{claim:async()=>{claimed++}}};
+ const R=class{constructor(body,o){Object.assign(this,resp(body,o?.headers?.['content-type'],o?.status))}};
+ new Function('self','caches','fetch','URL','Response','AbortController','setTimeout','clearTimeout',files['sw.js'])(w,c,network,URLCtor,R,globalThis.AbortController||class{constructor(){this.signal={}}abort(){}},setTimeout,clearTimeout);
+ const trigger=async name=>{let p;events[name]({waitUntil:x=>p=x});return await p};
+ const navigate=async(path,mode='navigate')=>{let p;events.fetch({request:req(path,mode),respondWith:x=>p=x});return await p};
+ const seed=async()=>{
+  const old=await c.open('street-offline-355');
+  await old.put(base+'index.html',resp('<html data-street-version="355">'));
+  await old.put(base+'english/index.html',resp('<html data-street-version="355">'));
+  for(const p of offlineCore.filter(p=>!p.endsWith('.html')&&!p.startsWith('offline.js?')))await old.put(base+p,resp('old compatible asset',MIME(p.split('?')[0])));
+  await old.put(base+'offline.js?v=355',resp('old changed asset','text/javascript'));
+  await old.put(base+'voices334/0.json',resp('old voice','application/json'));
+ };
+ return {buckets,c,calls,trigger,navigate,seed,goOffline:()=>{isOnline=false},mismatchAfter:()=>{mismatchAfter=true},claimed:()=>claimed};
+}
+const migration=workerFixture();await migration.seed();await migration.trigger('install');
+check(migration.buckets.has('street-offline-355')&&migration.claimed()===0,'old cache remains during successful staged install and before activation');
+const updated=await migration.c.open('street-offline-356-2');
+check((await updated.match(base+'index.html')).status===200&&(await updated.match(base+'english/index.html')).status===200&&!!await updated.match(base+'offline.js?v=356-2'),'staged candidate validates both pages and updated loader before activation');
+check(await (await updated.match(base+'voices334/0.json')).text()==='old voice'&&!migration.calls.includes(base+'voices334/0.json'),'compatible optional AI voices reused without download');
+await migration.trigger('activate');
+check(!migration.buckets.has('street-offline-355')&&migration.claimed()===1,'old cache retired only after complete new worker activation');
+await migration.navigate('?v=356');migration.goOffline();
+const englishAfter=await migration.navigate('english/?view=review&v=356');
+check(englishAfter.status===200&&(await englishAfter.text()).includes('data-street-version="356"'),'only town visited online after upgrade, English offline opens matching v356 page instead of 503');
+for(const kind of ['mismatch','interrupted']){
+ const broken=workerFixture(kind);await broken.seed();let rejected=false;
+ try{await broken.trigger('install')}catch{rejected=true}
+ const old=await broken.c.open('street-offline-355');
+ check(rejected&&broken.claimed()===0&&broken.buckets.has('street-offline-355')&&(await (await old.match(base+'english/index.html')).text()).includes('data-street-version="355"')&&!!await old.match(base+'voices334/0.json')&&!broken.buckets.has('street-offline-356-2-staging'),'failed '+kind+' install preserves previous version pages and voices without activating');
+}
+const stale=workerFixture();await stale.seed();const interruptedCache=await stale.c.open('street-offline-356-2-staging');await interruptedCache.put(base+'english/index.html',{ok:false,status:500,headers:{get:()=> 'text/html'},clone(){return this},text:async()=>''});await stale.trigger('install');await stale.trigger('activate');check((await stale.navigate('english/?v=356')).status===200,'stale interrupted staging cache is replaced safely on next install');
+stale.mismatchAfter();const stalePage=await stale.navigate('english/?v=356');check((await stalePage.text()).includes('data-street-version="356"'),'active worker never substitutes mismatched network HTML for a validated cached page');
+const evicted=workerFixture();await evicted.seed();await evicted.trigger('install');await (await evicted.c.open('street-offline-356-2')).delete(base+'voices334/0.json');await evicted.trigger('activate');evicted.goOffline();check(evicted.buckets.has('street-offline-355')&&(await (await evicted.navigate('voices334/0.json','cors')).text())==='old voice','if compatible AI voice disappears before activation, retain old cache and recover voice offline without using old HTML');
+const fresh=workerFixture();await fresh.trigger('install');await fresh.trigger('activate');check(fresh.calls.length===3&&fresh.claimed()===1,'first install stages both pages and changed loader without automatic full audio/core download');
 const practiceWindow={};new Function('window',files['practice-flow.js'])(practiceWindow);const H=practiceWindow.StreetPractice.createHistory();
 H.remember('a','one');H.remember('a','two');
 check(H.prioritize(['two','three','one'],'a').join(',')==='three,one,two','recent practice items deferred, preserving all questions and oldest first');
